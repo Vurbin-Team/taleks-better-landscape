@@ -21,16 +21,126 @@
     {
       "type": "minecraft:random_offset",
       "xz_spread": {
-        "type": "minecraft:trapezoid",
-        "min": -5,
-        "max": 5,
-        "plateau": 0
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -5
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -4
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -3
+            },
+            "weight": 3
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -2
+            },
+            "weight": 4
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            "weight": 5
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 0
+            },
+            "weight": 6
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 1
+            },
+            "weight": 5
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "weight": 4
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 3
+            },
+            "weight": 3
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 4
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 5
+            },
+            "weight": 1
+          }
+        ]
       },
       "y_spread": {
-        "type": "minecraft:trapezoid",
-        "min": -2,
-        "max": 2,
-        "plateau": 0
+        "type": "minecraft:weighted_list",
+        "distribution": [
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -2
+            },
+            "weight": 1
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": -1
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 0
+            },
+            "weight": 3
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 1
+            },
+            "weight": 2
+          },
+          {
+            "data": {
+              "type": "minecraft:constant",
+              "value": 2
+            },
+            "weight": 1
+          }
+        ]
       }
     },
     {

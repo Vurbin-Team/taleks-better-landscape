@@ -43,7 +43,9 @@
     },
     {
       "type": "lithostitched:offset",
-      "y_offset": -2
+      "x_offset": 0,
+      "y_offset": -2,
+      "z_offset": 0
     },
     {
       "type": "minecraft:biome"

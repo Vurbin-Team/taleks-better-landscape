@@ -2,7 +2,9 @@
 	"required": true,
 	"package": "taleksbetterlandscape.mixin",
 	"compatibilityLevel": "JAVA_21",
-	"mixins": [],
+	"mixins": [
+		"ParameterMapMixin"
+	],
 	"injectors": {
 		"defaultRequire": 1
 	},
