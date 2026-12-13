@@ -8,7 +8,8 @@ accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$BooleanSup
 accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$LazyAbstractPredicate
 accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$HorizontalLazyAbstractPredicate
 
-# Read directly instead of Lithostitched's ContextAccessor: Lithostitched 1.7.x has no getRandomState()/getPos() on it.
-accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext noiseConfig Lnet/minecraft/world/gen/noise/NoiseConfig;
+# Read directly instead of Lithostitched's ContextAccessor. 1.21.1: height comes from the chunk noise sampler.
+accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext chunkNoiseSampler Lnet/minecraft/world/gen/chunk/ChunkNoiseSampler;
+accessible method net/minecraft/world/gen/chunk/ChunkNoiseSampler estimateSurfaceHeight (II)I
 accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext blockX I
 accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext blockZ I

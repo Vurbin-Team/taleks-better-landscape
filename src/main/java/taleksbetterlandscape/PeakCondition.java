@@ -4,7 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.dynamic.CodecHolder;
-import net.minecraft.world.gen.densityfunction.DensityFunction;
+import net.minecraft.world.gen.chunk.ChunkNoiseSampler;
 import net.minecraft.world.gen.surfacebuilder.MaterialRules;
 import taleksbetterlandscape.PeakMath.Mode;
 import taleksbetterlandscape.PeakMath.Relief;
@@ -77,8 +77,9 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
     private static final Map<MaterialRules.MaterialRuleContext, Shared> SHARED = Collections.synchronizedMap(new WeakHashMap<>());
     private static final AtomicBoolean WARNED = new AtomicBoolean();
 
-    private static double height(DensityFunction f, int x, int z) {
-        return f.sample(new DensityFunction.UnblendedNoisePos(x, 0, z));
+    // 1.21.1 has no preliminary_surface_level density function: the chunk noise sampler gives that height (4x4 block resolution)
+    private static double height(ChunkNoiseSampler f, int x, int z) {
+        return f.estimateSurfaceHeight(x, z);
     }
 
     private static final class Condition extends MaterialRules.HorizontalLazyAbstractPredicate {
@@ -97,7 +98,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
         @Override
         public boolean test() {
             try {
-                DensityFunction f = this.ctx.noiseConfig.getNoiseRouter().preliminarySurfaceLevel();
+                ChunkNoiseSampler f = this.ctx.chunkNoiseSampler;
                 int x = this.ctx.blockX;
                 int z = this.ctx.blockZ;
                 int slot = (x & 15) + (z & 15) * 16;
@@ -120,7 +121,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
             }
         }
 
-        private static Relief measure(DensityFunction f, CellKey k) {
+        private static Relief measure(ChunkNoiseSampler f, CellKey k) {
             int cx = k.cellX() * CELL + CELL / 2;
             int cz = k.cellZ() * CELL + CELL / 2;
             int[][] offsets = PeakMath.offsets(k.radius());
