@@ -3,10 +3,9 @@ package taleksbetterlandscape;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.worldgen.lithostitched.duck.ContextAccessor;
-import net.minecraft.util.KeyDispatchDataCodec;
-import net.minecraft.world.level.levelgen.DensityFunction;
-import net.minecraft.world.level.levelgen.SurfaceRules;
+import net.minecraft.util.dynamic.CodecHolder;
+import net.minecraft.world.gen.densityfunction.DensityFunction;
+import net.minecraft.world.gen.surfacebuilder.MaterialRules;
 import taleksbetterlandscape.PeakMath.Mode;
 import taleksbetterlandscape.PeakMath.Relief;
 
@@ -22,12 +21,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * mountain's peak (mode "drop"), or in [min, max] of the way from the foot to the ice line (mode "fraction")?
  * The maths lives in {@link PeakMath}; this class only feeds it heights from the vanilla noise router.
  *
- * Heights come from the router's preliminary_surface_level: a smooth estimate without the final jaggedness.
+ * Heights come from the noise router's preliminary_surface_level: a smooth estimate without the final jaggedness.
  * Peak and foot are measured once per 4x4 block cell, on rings around the cell centre.
  * ponytail: nothing is cached across chunks, so cells on a chunk border are measured twice.
  */
 public record PeakCondition(Mode mode, double min, double max, double iceOffset, double minRelief, int radius)
-        implements SurfaceRules.ConditionSource {
+        implements MaterialRules.MaterialCondition {
 
     private static final int CELL = 4;
 
@@ -39,7 +38,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
         }
     }, Mode::id);
 
-    public static final KeyDispatchDataCodec<PeakCondition> CODEC = KeyDispatchDataCodec.of(
+    public static final CodecHolder<PeakCondition> CODEC = CodecHolder.of(
         RecordCodecBuilder.<PeakCondition>mapCodec(i -> i.group(
             MODE.fieldOf("mode").forGetter(PeakCondition::mode),
             Codec.DOUBLE.optionalFieldOf("min", 0.0).forGetter(PeakCondition::min),
@@ -52,12 +51,12 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
             : DataResult.error(() -> "peak: min must be <= max, got " + c.min + " > " + c.max)));
 
     @Override
-    public KeyDispatchDataCodec<? extends SurfaceRules.ConditionSource> codec() {
+    public CodecHolder<? extends MaterialRules.MaterialCondition> codec() {
         return CODEC;
     }
 
     @Override
-    public SurfaceRules.Condition apply(SurfaceRules.Context context) {
+    public MaterialRules.BooleanSupplier apply(MaterialRules.MaterialRuleContext context) {
         return new Condition(context, this);
     }
 
@@ -75,31 +74,32 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
     }
 
     // One Context per chunk and rule, dropped with the Context. Chunks are built on several threads.
-    private static final Map<SurfaceRules.Context, Shared> SHARED = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<MaterialRules.MaterialRuleContext, Shared> SHARED = Collections.synchronizedMap(new WeakHashMap<>());
     private static final AtomicBoolean WARNED = new AtomicBoolean();
 
     private static double height(DensityFunction f, int x, int z) {
-        return f.compute(new DensityFunction.SinglePointContext(x, 0, z));
+        return f.sample(new DensityFunction.UnblendedNoisePos(x, 0, z));
     }
 
-    private static final class Condition extends SurfaceRules.LazyXZCondition {
+    private static final class Condition extends MaterialRules.HorizontalLazyAbstractPredicate {
         private final PeakCondition source;
-        private final ContextAccessor ctx;
+        private final MaterialRules.MaterialRuleContext ctx;
         private final Shared shared;
 
-        private Condition(SurfaceRules.Context context, PeakCondition source) {
+        private Condition(MaterialRules.MaterialRuleContext context, PeakCondition source) {
             super(context);
             this.source = source;
-            this.ctx = (ContextAccessor) (Object) context;
+            this.ctx = context;
             this.shared = SHARED.computeIfAbsent(context, c -> new Shared());
         }
 
+        // Yarn name of Mojang's LazyXZCondition.compute(); called once per (x, z) column
         @Override
-        public boolean compute() {
+        public boolean test() {
             try {
-                DensityFunction f = this.ctx.lithostitched$getRandomState().router().preliminarySurfaceLevel();
-                int x = this.ctx.getPos().getX();
-                int z = this.ctx.getPos().getZ();
+                DensityFunction f = this.ctx.noiseConfig.getNoiseRouter().preliminarySurfaceLevel();
+                int x = this.ctx.blockX;
+                int z = this.ctx.blockZ;
                 int slot = (x & 15) + (z & 15) * 16;
                 double own = this.shared.own[slot];
                 if (Double.isNaN(own)) {

@@ -1,6 +1,14 @@
-accessWidener v1 official
+accessWidener v2 named
 
-# Surface rule conditions (same entries Lithostitched uses): PeakCondition extends LazyXZCondition
-accessible class net/minecraft/world/level/levelgen/SurfaceRules$Context
-accessible class net/minecraft/world/level/levelgen/SurfaceRules$Condition
-accessible class net/minecraft/world/level/levelgen/SurfaceRules$LazyXZCondition
+# Surface rule condition (PeakCondition extends HorizontalLazyAbstractPredicate).
+# Yarn names: SurfaceRules.Context = MaterialRuleContext, SurfaceRules.Condition = BooleanSupplier,
+# SurfaceRules.LazyXZCondition = HorizontalLazyAbstractPredicate
+accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext
+accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$BooleanSupplier
+accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$LazyAbstractPredicate
+accessible class net/minecraft/world/gen/surfacebuilder/MaterialRules$HorizontalLazyAbstractPredicate
+
+# Read directly instead of Lithostitched's ContextAccessor: Lithostitched 1.7.x has no getRandomState()/getPos() on it.
+accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext noiseConfig Lnet/minecraft/world/gen/noise/NoiseConfig;
+accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext blockX I
+accessible field net/minecraft/world/gen/surfacebuilder/MaterialRules$MaterialRuleContext blockZ I

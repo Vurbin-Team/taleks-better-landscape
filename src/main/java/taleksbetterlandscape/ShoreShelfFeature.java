@@ -1,17 +1,17 @@
 package taleksbetterlandscape;
 
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
-import net.minecraft.tags.TagKey;
-import net.minecraft.world.level.WorldGenLevel;
-import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+import net.minecraft.block.Blocks;
+import net.minecraft.registry.RegistryKeys;
+import net.minecraft.registry.tag.TagKey;
+import net.minecraft.util.Identifier;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.Heightmap;
+import net.minecraft.world.StructureWorldAccess;
+import net.minecraft.world.biome.Biome;
+import net.minecraft.world.chunk.Chunk;
+import net.minecraft.world.gen.feature.DefaultFeatureConfig;
+import net.minecraft.world.gen.feature.Feature;
+import net.minecraft.world.gen.feature.util.FeatureContext;
 
 /**
  * Sand shelf around ocean shores: 3 steps, each 3 blocks wide (horizontal distance to the nearest
@@ -21,35 +21,35 @@ import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConf
  * floor and thins out towards the outer edge (see {@link ShelfMath}), so it follows the relief instead of
  * standing on it as a tall flat-sided column.
  */
-public class ShoreShelfFeature extends Feature<NoneFeatureConfiguration> {
-	static final TagKey<Biome> OCEAN = TagKey.create(Registries.BIOME, Identifier.withDefaultNamespace("is_ocean"));
+public class ShoreShelfFeature extends Feature<DefaultFeatureConfig> {
+	static final TagKey<Biome> OCEAN = TagKey.of(RegistryKeys.BIOME, Identifier.ofVanilla("is_ocean"));
 	private static final int SEA = ShelfMath.SEA;
 	private static final int R = ShelfMath.R;
 	private static final int W = 16 + 2 * R;
 
 	public ShoreShelfFeature() {
-		super(NoneFeatureConfiguration.CODEC);
+		super(DefaultFeatureConfig.CODEC);
 	}
 
 	@Override
-	public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
-		WorldGenLevel level = ctx.level();
-		int ox = ctx.origin().getX() & ~15;
-		int oz = ctx.origin().getZ() & ~15;
+	public boolean generate(FeatureContext<DefaultFeatureConfig> ctx) {
+		StructureWorldAccess level = ctx.getWorld();
+		int ox = ctx.getOrigin().getX() & ~15;
+		int oz = ctx.getOrigin().getZ() & ~15;
 
 		// snapshot first: edits below must not change the distances we measure
 		int[][] floor = new int[W][W];
 		boolean[][] water = new boolean[W][W];
 		boolean[][] known = new boolean[W][W];
-		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+		BlockPos.Mutable p = new BlockPos.Mutable();
 		for (int i = 0; i < W; i++) {
 			for (int j = 0; j < W; j++) {
 				int x = ox - R + i;
 				int z = oz - R + j;
-				if (!level.hasChunk(x >> 4, z >> 4)) continue;
-				ChunkAccess c = level.getChunk(p.set(x, 0, z));
-				int f = c.getHeight(Heightmap.Types.OCEAN_FLOOR_WG, x, z);
-				int s = c.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
+				if (!level.isChunkLoaded(x >> 4, z >> 4)) continue;
+				Chunk c = level.getChunk(p.set(x, 0, z));
+				int f = c.sampleHeightmap(Heightmap.Type.OCEAN_FLOOR_WG, x, z);
+				int s = c.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, x, z);
 				floor[i][j] = f - 1;
 				water[i][j] = s > f;
 				known[i][j] = true;
@@ -61,7 +61,7 @@ public class ShoreShelfFeature extends Feature<NoneFeatureConfiguration> {
 				if (!water[i][j]) continue;
 				int x = ox - R + i;
 				int z = oz - R + j;
-				if (!level.getBiome(p.set(x, SEA - 1, z)).is(OCEAN)) continue;
+				if (!level.getBiome(p.set(x, SEA - 1, z)).isIn(OCEAN)) continue;
 
 				int best = R * R + 1;
 				for (int di = -R; di <= R; di++) {
@@ -78,9 +78,9 @@ public class ShoreShelfFeature extends Feature<NoneFeatureConfiguration> {
 
 				int top = ShelfMath.top(floor[i][j], best);
 				for (int y = Math.min(floor[i][j] + 1, top - 3); y < top; y++) {
-					level.setBlock(p.set(x, y, z), (y >= top - 3 ? Blocks.PACKED_MUD : Blocks.STONE).defaultBlockState(), 2);
+					level.setBlockState(p.set(x, y, z), (y >= top - 3 ? Blocks.PACKED_MUD : Blocks.STONE).getDefaultState(), 2);
 				}
-				level.setBlock(p.set(x, top, z), Blocks.SAND.defaultBlockState(), 2);
+				level.setBlockState(p.set(x, top, z), Blocks.SAND.getDefaultState(), 2);
 			}
 		}
 		return true;
