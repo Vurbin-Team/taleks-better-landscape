@@ -1,0 +1,133 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:square",
+        "argument": {
+          "type": "minecraft:add",
+          "argument1": 0.5,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": 0.5,
+            "argument2": {
+              "type": "lithostitched:sin",
+              "argument": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 0.041887902047863905,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "lithostitched:axis",
+                        "axis": "x"
+                      },
+                      "argument2": 0.9063077870366499
+                    },
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": {
+                        "type": "lithostitched:axis",
+                        "axis": "z"
+                      },
+                      "argument2": 0.42261826174069944
+                    }
+                  }
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": 3.0,
+                  "argument2": {
+                    "type": "lithostitched:fast_noise",
+                    "config": "taleks-better-landscape:hill_warp",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 3,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -2,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 0.5,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": 0.5,
+              "argument2": {
+                "type": "lithostitched:sin",
+                "argument": {
+                  "type": "minecraft:add",
+                  "argument1": {
+                    "type": "minecraft:mul",
+                    "argument1": 0.041887902047863905,
+                    "argument2": {
+                      "type": "minecraft:add",
+                      "argument1": {
+                        "type": "minecraft:mul",
+                        "argument1": {
+                          "type": "lithostitched:axis",
+                          "axis": "x"
+                        },
+                        "argument2": 0.9063077870366499
+                      },
+                      "argument2": {
+                        "type": "minecraft:mul",
+                        "argument1": {
+                          "type": "lithostitched:axis",
+                          "axis": "z"
+                        },
+                        "argument2": 0.42261826174069944
+                      }
+                    }
+                  },
+                  "argument2": {
+                    "type": "minecraft:mul",
+                    "argument1": 3.0,
+                    "argument2": {
+                      "type": "lithostitched:fast_noise",
+                      "config": "taleks-better-landscape:hill_warp",
+                      "xz_scale": 1.0,
+                      "y_scale": 0.0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:clamp",
+      "input": {
+        "type": "minecraft:add",
+        "argument1": {
+          "type": "minecraft:mul",
+          "argument1": 2.2,
+          "argument2": {
+            "type": "lithostitched:fast_noise",
+            "config": "taleks-better-landscape:hill_envelope",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          }
+        },
+        "argument2": 0.9
+      },
+      "min": 0,
+      "max": 1
+    }
+  }
+}

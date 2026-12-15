@@ -1,6 +1,6 @@
 {
   "type": "lithostitched:wrap_density_function",
-  "priority": 1100,
+  "priority": 1050,
   "target_function": "minecraft:overworld/offset",
   "wrapper_function": {
     "type": "minecraft:add",
@@ -12,7 +12,7 @@
       "argument1": {
         "type": "minecraft:blend_alpha"
       },
-      "argument2": "taleks-better-landscape:forest_hills"
+      "argument2": "taleks-better-landscape:open_relief"
     }
   }
 }

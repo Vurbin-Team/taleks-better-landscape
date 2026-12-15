@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": "taleks-better-landscape:open_land_mask",
+    "argument2": {
+      "type": "minecraft:add",
+      "argument1": {
+        "type": "minecraft:mul",
+        "argument1": 0.11574074074074073,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": {
+            "type": "lithostitched:fast_noise",
+            "config": "taleks-better-landscape:meadow_waves",
+            "xz_scale": 1.0,
+            "y_scale": 0.0
+          },
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": 1,
+            "argument2": {
+              "type": "minecraft:mul",
+              "argument1": -0.6,
+              "argument2": "taleks-better-landscape:hill_zone"
+            }
+          }
+        }
+      },
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": 0.1953125,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": "taleks-better-landscape:hill_zone",
+          "argument2": "taleks-better-landscape:hill_shape"
+        }
+      }
+    }
+  }
+}

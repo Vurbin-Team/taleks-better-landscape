@@ -10,7 +10,7 @@
 |---|---|---|
 | Хребты: острые гребни + складчатые гряды + зубцы | `fast_noise` (ridged), `shift` (искривление), `axis`+`sin` (параллельные гряды), `wrap_density_function` на `overworld/offset` | `mountain_ridges`, `density_function/mountain_*`, `fast_noise_config/mountains, mountain_warp_*, mountain_fold_phase, crags` |
 | Windswept (разбитые холмы) | то же, маска по эрозии ~0.5 | `windswept_mask`, `windswept_ridges` |
-| Небольшие холмы в лесах | маска по влажности (`humidity`) | `forest_hills`, `density_function/forest_hills*`, `fast_noise_config/hills` |
+| Луга (мягкие волны) и холмы (купола, гряды, террасы), дно долин у уровня моря | `fast_noise` (simplex), `mix`, `floor`, `axis`+`sin`, `wrap_density_function` на `overworld/offset` дважды (приоритеты 900 и 1050). Генерируется скриптом `docs/tools/gen_open_relief.py` | `open_relief`, `valley_floor`, `density_function/open_*, hill_*`, `fast_noise_config/meadow_waves, hill_*` |
 | Фэнтези: карстовые башни | `cellular` (distance + cell_value, одинаковый salt), `select` (3 высоты), `shift` | `spire_*`, `fast_noise_config/spire_*` |
 | Редкие низкие башни в лесах | та же схема `cellular` + `select`, отдельная редкая зона (ванильный шум `forest_spire_zone`) | `forest_spires`, `density_function/forest_spire_*`, `fast_noise_config/forest_spire_*` |
 | Фэнтези: столовые горы | `floor` (ступени) | `tepui_delta`, `fast_noise_config/tepui` |
@@ -25,7 +25,7 @@
 | Высота гор | `density_function/mountain_relief.json`, первый множитель | `0.8` (1.0 ≈ 128 блоков) |
 | Сколько гор | `density_function/mountain_mask.json`, `ramp` по эрозии (0.15 .. 0.6) | горы ~8% суши |
 | Резкость гребней | `mountain_shape.json`, `square` над `r01` (убрать = мягче) | `square` |
-| Высота лесных холмов | `density_function/forest_hills.json` | `0.10` (≈ ±4 блока типично) |
+| Луга, холмы, дно долин | `docs/tools/gen_open_relief.py`, словарь `P` (значения в блоках), затем запустить скрипт | волны лугов ±8, холмы 25, дно долин y=66 |
 | Как часто фэнтези | `fantasy_mask.json`, `ramp(..., 0.42, 0.58)` и порог `0.50` в `steep_rock_gradient.json` | ~3% суши |
 | Редкость лесных башен | `forest_spire_mask.json`, `ramp(..., 0.55, 0.70)` (выше числа = реже) и порог `0.62` в `steep_rock_gradient.json` | ~1.3% суши |
 | Высота лесных башен | `forest_spire_delta.json` в `select`: `0.11` и `0.20` (14 и 26 блоков) | до 26 блоков |
@@ -36,7 +36,7 @@
 Заменить содержимое файла в `worldgen_modifier/` на `{ "type": "lithostitched:no_op" }`
 (для биомных инжекторов: удалить файл).
 - Без фэнтези целиком: `fantasy_terrain.json`, `biome_injector/fantasy_cherry_grove.json`
-- Без лесных холмов: `forest_hills.json`
+- Без новых лугов и холмов: удалить `open_relief.json` и `valley_floor.json` (рельеф станет ванильным)
 - Без лесных башен: `forest_spires.json`
 
 ## Замечания
