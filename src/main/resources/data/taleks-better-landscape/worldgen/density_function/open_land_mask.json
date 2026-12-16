@@ -75,24 +75,12 @@
         }
       },
       "argument2": {
-        "type": "minecraft:mul",
-        "argument1": {
-          "type": "minecraft:add",
-          "argument1": 1,
-          "argument2": {
-            "type": "minecraft:mul",
-            "argument1": -1,
-            "argument2": "taleks-better-landscape:windswept_mask"
-          }
-        },
+        "type": "minecraft:add",
+        "argument1": 1,
         "argument2": {
-          "type": "minecraft:add",
-          "argument1": 1,
-          "argument2": {
-            "type": "minecraft:mul",
-            "argument1": -1,
-            "argument2": "taleks-better-landscape:fantasy_mask"
-          }
+          "type": "minecraft:mul",
+          "argument1": -1,
+          "argument2": "taleks-better-landscape:windswept_mask"
         }
       }
     }

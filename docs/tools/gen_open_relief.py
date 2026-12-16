@@ -34,6 +34,10 @@ def clamp(x, lo=0, hi=1): return {"type": "minecraft:clamp", "input": x, "min": 
 def square(x): return {"type": "minecraft:square", "argument": x}
 def mx(a, b): return {"type": "minecraft:max", "argument1": a, "argument2": b}
 def neg(x): return mul(-1, x)
+def lazy(inp, inside):
+    """evaluate `inside` only where `inp` > 0, else 0 (skips the noises over mountains, oceans, flat meadows)"""
+    return {"type": "minecraft:range_choice", "input": inp, "min_inclusive": 0.001, "max_exclusive": 2.0,
+            "when_in_range": inside, "when_out_of_range": 0}
 def flat(x): return {"type": "minecraft:flat_cache", "argument": x}
 def smooth(p): return mul(square(p), add(3, mul(-2, p)))          # smoothstep on [0,1]
 def mixf(t, a, b): return {"type": "lithostitched:mix", "input": t, "argument1": a, "argument2": b}
@@ -70,8 +74,7 @@ def main():
     inland = clamp(mul(1 / 0.15, add("minecraft:overworld/continents", 0.05)))
     not_mountain = add(1, neg(clamp(mul(3, ref("mountain_mask")))))
     not_windswept = add(1, neg(ref("windswept_mask")))
-    not_fantasy = add(1, neg(ref("fantasy_mask")))
-    mask = mul(mul(mul(erosion_lo, erosion_hi), inland), mul(not_mountain, mul(not_windswept, not_fantasy)))
+    mask = mul(mul(mul(erosion_lo, erosion_hi), inland), mul(not_mountain, not_windswept))
     write("worldgen/density_function", "open_land_mask", flat(mask))
 
     # --- hills ---------------------------------------------------------------------------------------------
@@ -85,11 +88,8 @@ def main():
     fold = smooth(add(0.5, mul(0.5, sinf(phase))))
     envelope = clamp(add(mul(2.2, noise("hill_envelope")), 0.9))
     write("worldgen/density_function", "hill_ridge", flat(mul(fold, envelope)))
-    q = mul(ref("hill_dome"), 4)
-    frac = add(q, neg(floorf(q)))
-    riser = smooth(clamp(add(mul(1 / 0.3, frac), -0.7 / 0.3)))
-    steps = mul(0.25, add(floorf(q), riser))
-    write("worldgen/density_function", "hill_terrace", flat(add(mul(0.5, ref("hill_dome")), mul(0.5, steps))))
+    steps = mul(0.125, floorf(mul(ref("hill_dome"), 4)))   # 3-block risers at HILL_AMP=25
+    write("worldgen/density_function", "hill_terrace", flat(add(mul(0.5, ref("hill_dome")), steps)))
     kind = noise("hill_kind")
     t1 = clamp(mul(5, add(kind, 0.3)))   # dome -> ridge
     t2 = clamp(mul(5, add(kind, -0.1)))  # ridge -> terraces
@@ -98,8 +98,8 @@ def main():
 
     # --- combined relief delta, in offset units ---------------------------------------------------------------
     meadow = mul(P["MEADOW_AMP"] / 0.54 * b, mul(noise("meadow_waves"), add(1, mul(-P["MEADOW_FLATTEN"], ref("hill_zone")))))
-    hills = mul(P["HILL_AMP"] * b, mul(ref("hill_zone"), ref("hill_shape")))
-    write("worldgen/density_function", "open_relief", flat(mul(ref("open_land_mask"), add(meadow, hills))))
+    hills = lazy(ref("hill_zone"), mul(P["HILL_AMP"] * b, mul(ref("hill_zone"), ref("hill_shape"))))
+    write("worldgen/density_function", "open_relief", flat(lazy(ref("open_land_mask"), mul(ref("open_land_mask"), add(meadow, hills)))))
 
     # --- modifiers ---------------------------------------------------------------------------------------------
     marker = {"type": "lithostitched:wrapped_marker"}
