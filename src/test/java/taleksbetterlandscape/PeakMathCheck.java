@@ -5,7 +5,7 @@ import taleksbetterlandscape.PeakMath.Relief;
 
 /**
  * One runnable check for PeakMath (pure Java, no Minecraft).
- * Run: javac -d /tmp/pm src/main/java/taleksbetterlandscape/PeakMath.java src/test/java/taleksbetterlandscape/PeakMathCheck.java
+ * Run: javac -d /tmp/pm src/main/java/taleksbetterlandscape/PeakMath.java src/main/java/taleksbetterlandscape/HeightCache.java src/test/java/taleksbetterlandscape/PeakMathCheck.java
  *      java -cp /tmp/pm taleksbetterlandscape.PeakMathCheck
  */
 public final class PeakMathCheck {
@@ -24,9 +24,9 @@ public final class PeakMathCheck {
     }
 
     public static void main(String[] args) {
-        // sample points: 3 rings x 16 directions, never farther than the radius
+        // sample points: 3 rings x 8 directions, never farther than the radius
         int[][] o = PeakMath.offsets(48);
-        check(o.length == 48, "expected 48 offsets, got " + o.length);
+        check(o.length == 24, "expected 24 offsets, got " + o.length);
         boolean east = false;
         for (int[] p : o) {
             check(Math.hypot(p[0], p[1]) <= 48.5, "offset too far: " + p[0] + "," + p[1]);
@@ -77,6 +77,15 @@ public final class PeakMathCheck {
         } catch (IllegalArgumentException e) {
             check(e.getMessage().contains("nope"), "error names the bad value");
         }
+        // height cache: one compute per 4x4 column, any block of the column hits it, a new world starts empty
+        int[] calls = {0};
+        Object w1 = new Object();
+        check(HeightCache.get(w1, 100, -37, (x, z) -> { calls[0]++; return 91; }) == 91, "cache miss returns the computed height");
+        check(HeightCache.get(w1, 103, -38, (x, z) -> { calls[0]++; return -1; }) == 91 && calls[0] == 1, "same 4x4 column is cached");
+        check(HeightCache.get(w1, 104, -37, (x, z) -> { calls[0]++; return 7; }) == 7 && calls[0] == 2, "next column computes");
+        check(HeightCache.get(w1, 0, 0, (x, z) -> Integer.MAX_VALUE) == Integer.MAX_VALUE
+            && HeightCache.get(w1, 0, 0, (x, z) -> 1) == Integer.MAX_VALUE, "no-surface marker survives the cache");
+        check(HeightCache.get(new Object(), 100, -37, (x, z) -> 55) == 55, "other world must not see old heights");
         System.out.println("PeakMathCheck OK");
     }
 }

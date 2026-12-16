@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.dynamic.CodecHolder;
-import net.minecraft.world.gen.chunk.ChunkNoiseSampler;
 import net.minecraft.world.gen.surfacebuilder.MaterialRules;
 import taleksbetterlandscape.PeakMath.Mode;
 import taleksbetterlandscape.PeakMath.Relief;
@@ -22,13 +21,13 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * The maths lives in {@link PeakMath}; this class only feeds it heights from the vanilla noise router.
  *
  * Heights come from the noise router's preliminary_surface_level: a smooth estimate without the final jaggedness.
- * Peak and foot are measured once per 4x4 block cell, on rings around the cell centre.
+ * Peak and foot are measured once per 8x8 block cell, on rings around the cell centre.
  * ponytail: nothing is cached across chunks, so cells on a chunk border are measured twice.
  */
 public record PeakCondition(Mode mode, double min, double max, double iceOffset, double minRelief, int radius)
         implements MaterialRules.MaterialCondition {
 
-    private static final int CELL = 4;
+    private static final int CELL = 8;
 
     private static final Codec<Mode> MODE = Codec.STRING.comapFlatMap(s -> {
         try {
@@ -78,8 +77,8 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
     private static final AtomicBoolean WARNED = new AtomicBoolean();
 
     // 1.21.1 has no preliminary_surface_level density function: the chunk noise sampler gives that height (4x4 block resolution)
-    private static double height(ChunkNoiseSampler f, int x, int z) {
-        return f.estimateSurfaceHeight(x, z);
+    private static double height(MaterialRules.MaterialRuleContext ctx, int x, int z) {
+        return HeightCache.get(ctx.noiseConfig, x, z, ctx.chunkNoiseSampler::estimateSurfaceHeight);
     }
 
     private static final class Condition extends MaterialRules.HorizontalLazyAbstractPredicate {
@@ -98,7 +97,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
         @Override
         public boolean test() {
             try {
-                ChunkNoiseSampler f = this.ctx.chunkNoiseSampler;
+                MaterialRules.MaterialRuleContext f = this.ctx;
                 int x = this.ctx.blockX;
                 int z = this.ctx.blockZ;
                 int slot = (x & 15) + (z & 15) * 16;
@@ -121,7 +120,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
             }
         }
 
-        private static Relief measure(ChunkNoiseSampler f, CellKey k) {
+        private static Relief measure(MaterialRules.MaterialRuleContext f, CellKey k) {
             int cx = k.cellX() * CELL + CELL / 2;
             int cz = k.cellZ() * CELL + CELL / 2;
             int[][] offsets = PeakMath.offsets(k.radius());

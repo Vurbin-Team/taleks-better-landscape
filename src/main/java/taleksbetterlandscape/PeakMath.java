@@ -7,7 +7,7 @@ package taleksbetterlandscape;
  */
 public final class PeakMath {
     private static final int RINGS = 3;
-    private static final int DIRECTIONS = 16;
+    private static final int DIRECTIONS = 8;
 
     private PeakMath() {
     }
