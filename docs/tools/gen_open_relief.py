@@ -12,11 +12,11 @@ P = dict(
     MEADOW_FREQ=0.0145,    # simplex frequency; crest-to-crest spacing is about 1.5/freq (~100 blocks, tune in game)
     MEADOW_FLATTEN=0.6,    # how much meadow waves are suppressed inside hill zones (0..1)
     HILL_AMP=25.0,         # blocks above the valley floor (guideline: 20..30)
-    HILL_FREQ=0.0085,      # hill crest spacing ~150-200 blocks
+    HILL_FREQ=0.0068,      # hill crest spacing ~200 blocks (was ~160, +40 on request)
     HILL_ZONE_FREQ=0.0011, # size of the regions where hills appear (~1000 blocks)
     HILL_ZONE_SHIFT=0.02,  # larger = fewer hills (share of open land that is hilly)
     HILL_ZONE_GAIN=3.0,
-    RIDGE_SPACING=150.0,   # blocks between parallel ridge folds
+    RIDGE_SPACING=190.0,   # blocks between parallel ridge folds
     RIDGE_ANGLE=25.0,      # degrees, same direction as the mountain ridges
     VALLEY_FLOOR_Y=66.0,   # open-land base is pulled toward this height
     VALLEY_PULL=0.6,       # 0 = vanilla inland height, 1 = everything squashed to VALLEY_FLOOR_Y
@@ -88,8 +88,12 @@ def main():
     fold = smooth(add(0.5, mul(0.5, sinf(phase))))
     envelope = clamp(add(mul(2.2, noise("hill_envelope")), 0.9))
     write("worldgen/density_function", "hill_ridge", flat(mul(fold, envelope)))
-    steps = mul(0.125, floorf(mul(ref("hill_dome"), 4)))   # 3-block risers at HILL_AMP=25
-    write("worldgen/density_function", "hill_terrace", flat(add(mul(0.5, ref("hill_dome")), steps)))
+    # gentle terraces: 80% smooth dome + 20% soft steps (~1 block risers at HILL_AMP=25); hard steps looked like cut slopes
+    q = mul(ref("hill_dome"), 4)
+    frac = add(q, neg(floorf(q)))
+    riser = smooth(clamp(add(mul(2, frac), -1)))
+    steps = mul(0.25, add(floorf(q), riser))
+    write("worldgen/density_function", "hill_terrace", flat(add(mul(0.8, ref("hill_dome")), mul(0.2, steps))))
     kind = noise("hill_kind")
     t1 = clamp(mul(5, add(kind, 0.3)))   # dome -> ridge
     t2 = clamp(mul(5, add(kind, -0.1)))  # ridge -> terraces

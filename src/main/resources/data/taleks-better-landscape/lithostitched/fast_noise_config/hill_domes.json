@@ -1,6 +1,6 @@
 {
   "type": "lithostitched:simplex",
-  "frequency": 0.0085,
+  "frequency": 0.0068,
   "salt": 803,
   "fractal_type": "fbm",
   "octaves": 2,

@@ -18,7 +18,7 @@
                 "type": "minecraft:add",
                 "argument1": {
                   "type": "minecraft:mul",
-                  "argument1": 0.041887902047863905,
+                  "argument1": 0.03306939635357677,
                   "argument2": {
                     "type": "minecraft:add",
                     "argument1": {
@@ -72,7 +72,7 @@
                   "type": "minecraft:add",
                   "argument1": {
                     "type": "minecraft:mul",
-                    "argument1": 0.041887902047863905,
+                    "argument1": 0.03306939635357677,
                     "argument2": {
                       "type": "minecraft:add",
                       "argument1": {

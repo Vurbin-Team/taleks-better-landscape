@@ -36,6 +36,13 @@ public class TalekSBetterLandscape implements ModInitializer {
 					ctx.getGenerationSettings().removeCarver(RegistryKey.of(RegistryKeys.CONFIGURED_CARVER, Identifier.ofVanilla(n)));
 				}
 			});
+
+		// no ravines slicing open slopes and meadows (regular caves stay)
+		BiomeModifications.create(id("no_lowland_canyons")).add(ModificationPhase.REMOVALS,
+			BiomeSelectors.includeByKey(BiomeKeys.PLAINS, BiomeKeys.SUNFLOWER_PLAINS, BiomeKeys.MEADOW, BiomeKeys.CHERRY_GROVE,
+				BiomeKeys.FOREST, BiomeKeys.FLOWER_FOREST, BiomeKeys.BIRCH_FOREST, BiomeKeys.OLD_GROWTH_BIRCH_FOREST,
+				BiomeKeys.TAIGA, BiomeKeys.SAVANNA),
+			ctx -> ctx.getGenerationSettings().removeCarver(RegistryKey.of(RegistryKeys.CONFIGURED_CARVER, Identifier.ofVanilla("canyon"))));
 	}
 
 	public static Identifier id(String path) {
