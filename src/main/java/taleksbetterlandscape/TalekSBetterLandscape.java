@@ -37,12 +37,15 @@ public class TalekSBetterLandscape implements ModInitializer {
 				}
 			});
 
-		// no ravines slicing open slopes and meadows (regular caves stay)
-		BiomeModifications.create(id("no_lowland_canyons")).add(ModificationPhase.REMOVALS,
-			BiomeSelectors.includeByKey(BiomeKeys.PLAINS, BiomeKeys.SUNFLOWER_PLAINS, BiomeKeys.MEADOW, BiomeKeys.CHERRY_GROVE,
-				BiomeKeys.FOREST, BiomeKeys.FLOWER_FOREST, BiomeKeys.BIRCH_FOREST, BiomeKeys.OLD_GROWTH_BIRCH_FOREST,
-				BiomeKeys.TAIGA, BiomeKeys.SAVANNA),
+		// no ravines anywhere: a carver takes the biome of the chunk it starts in and reaches up to 8 chunks away,
+		// so removing it only in lowland biomes still let ravines from neighbouring biomes slice hills
+		BiomeModifications.create(id("no_canyons")).add(ModificationPhase.REMOVALS, BiomeSelectors.foundInOverworld(),
 			ctx -> ctx.getGenerationSettings().removeCarver(RegistryKey.of(RegistryKeys.CONFIGURED_CARVER, Identifier.ofVanilla("canyon"))));
+
+		// no carver caves under open meadows: they break through the grass as holes and trenches (noise caves stay)
+		BiomeModifications.create(id("no_meadow_cave_carvers")).add(ModificationPhase.REMOVALS,
+			BiomeSelectors.includeByKey(BiomeKeys.PLAINS, BiomeKeys.SUNFLOWER_PLAINS, BiomeKeys.MEADOW),
+			ctx -> ctx.getGenerationSettings().removeCarver(RegistryKey.of(RegistryKeys.CONFIGURED_CARVER, Identifier.ofVanilla("cave"))));
 	}
 
 	public static Identifier id(String path) {

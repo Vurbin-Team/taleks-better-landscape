@@ -4,7 +4,9 @@ Run from the repo root: python docs/tools/gen_hill_slope_rock.py"""
 import copy, json
 
 DIR = "src/main/resources/data/taleks-better-landscape/lithostitched/worldgen_modifier/"
-SLOPE_SOLID, SLOPE_SCATTER, SLOPE_MAX, MIN_RELIEF = 0.5, 0.28, 4.0, 22.0  # blocks per block; tune in game
+SLOPE_SOLID, SLOPE_MAX, MIN_RELIEF = 0.60, 4.0, 22.0  # blocks per block; tune in game
+# soft edge: (min slope, noise threshold). The noise is ~N(0, 0.35), so thresholds 0.36 .. -0.36 give 15% .. 85% stone
+RAMP = [(0.52, -0.36), (0.44, -0.18), (0.36, 0.0), (0.28, 0.18), (0.20, 0.36)]
 
 rule = json.load(open(DIR + "hill_terraces.json"))
 gate = rule["surface_rule"]["then_run"]["then_run"]["then_run"]["then_run"]  # not(relief>=56) condition
@@ -27,13 +29,15 @@ lower_relief(gradient)
 def slope(min_):
     return {"type": "taleks-better-landscape:peak", "mode": "slope", "min": min_, "max": SLOPE_MAX, "min_relief": MIN_RELIEF}
 
+def dithered(min_, t):
+    return {"type": "minecraft:condition", "if_true": slope(min_), "then_run": {
+        "type": "minecraft:condition",
+        "if_true": {"type": "minecraft:noise_threshold", "noise": "taleks-better-landscape:hill_slope_dither",
+                    "min_threshold": t, "max_threshold": 10.0},
+        "then_run": copy.deepcopy(gradient)}}
+
 gate["then_run"] = {"type": "minecraft:sequence", "sequence": [
     {"type": "minecraft:condition", "if_true": slope(SLOPE_SOLID), "then_run": gradient},
-    {"type": "minecraft:condition", "if_true": slope(SLOPE_SCATTER), "then_run": {
-        "type": "minecraft:condition",
-        "if_true": {"type": "minecraft:noise_threshold", "noise": "taleks-better-landscape:forest_floor_dither",
-                    "min_threshold": 0.0, "max_threshold": 10.0},
-        "then_run": copy.deepcopy(gradient)}},
-]}
+    *[dithered(m, t) for m, t in RAMP]]}
 rule["priority"] = 925
 json.dump(rule, open(DIR + "hill_slope_rock.json", "w"), indent=2)
