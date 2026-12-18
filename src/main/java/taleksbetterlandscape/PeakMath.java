@@ -16,18 +16,25 @@ public final class PeakMath {
         /** Blocks below the local peak. */
         DROP,
         /** 0 at the foot .. 1 at the ice line (peak minus ice_offset). */
-        FRACTION;
+        FRACTION,
+        /** Steepness in blocks per block, measured over +-4 blocks. Always passes the relief gate. */
+        SLOPE;
 
         public static Mode parse(String s) {
             return switch (s) {
                 case "drop" -> DROP;
                 case "fraction" -> FRACTION;
-                default -> throw new IllegalArgumentException("peak mode must be 'drop' or 'fraction', got '" + s + "'");
+                case "slope" -> SLOPE;
+                default -> throw new IllegalArgumentException("peak mode must be 'drop', 'fraction' or 'slope', got '" + s + "'");
             };
         }
 
         public String id() {
-            return this == DROP ? "drop" : "fraction";
+            return switch (this) {
+                case DROP -> "drop";
+                case FRACTION -> "fraction";
+                case SLOPE -> "slope";
+            };
         }
     }
 
@@ -71,6 +78,15 @@ public final class PeakMath {
             return false;
         }
         double v = mode == Mode.DROP ? r.drop(own) : r.fraction(own, iceOffset);
+        return v >= min && v <= max;
+    }
+
+    /** Steepness from four heights taken 4 blocks west/east/north/south of the column: the steeper of the two axes. */
+    public static double slope(double west, double east, double north, double south) {
+        return Math.max(Math.abs(east - west), Math.abs(south - north)) / 8.0;
+    }
+
+    public static boolean inRange(double v, double min, double max) {
         return v >= min && v <= max;
     }
 

@@ -75,3 +75,18 @@
 | Границы мох / туф / андезит / камень | 0.30 / 0.55 / 0.80 | |
 | Камень на ровных площадках | убран намеренно | нет |
 | Выключить террасы целиком | удалить `hill_terraces.json` | |
+
+## Камень на крутых склонах холмов (`hill_slope_rock.json`)
+Генерируется `python docs/tools/gen_hill_slope_rock.py` из `hill_terraces.json`, правь константы в скрипте и запускай заново.
+| Что изменить | Где | Сейчас |
+|---|---|---|
+| Крутизна сплошного камня / россыпи | `SLOPE_SOLID` / `SLOPE_SCATTER` (блоков высоты на блок; 0.5 = 4 блока на 8) | 0.5 / 0.28 |
+| Какие холмы красятся | `MIN_RELIEF` (верхняя граница 56 берётся из `hill_terraces`) | 22 |
+| Приоритет | `priority` в скрипте (ниже `hill_terraces` по номеру = раньше) | 925 |
+| Выключить | удалить `hill_slope_rock.json` | |
+
+## Подстилка леса (`forest_floor_features.json`)
+Мох (`forest_moss_patch`, пятна радиус 2-4: ковёр мха, трава, папоротник), крупный папоротник, высокая трава, цветы, грибы.
+Высота берётся по `WORLD_SURFACE_WG`, поэтому растёт и под кронами. Плотность: `count` / `chance` в `placed_feature/forest_floor_*.json`
+(мох 0-2 на чанк, папоротник 1/3, трава 1/4, цветы 1/4, грибы по 1/12). Биомы: forest, birch_forest, old_growth_birch_forest, taiga, old_growth_pine_taiga, old_growth_spruce_taiga.
+Выключить: удалить `forest_floor_features.json`.

@@ -77,6 +77,11 @@ public final class PeakMathCheck {
         } catch (IllegalArgumentException e) {
             check(e.getMessage().contains("nope"), "error names the bad value");
         }
+        // slope: 8 blocks of rise over 8 blocks is 1.0; flat is 0; the steeper axis wins
+        check(Math.abs(PeakMath.slope(60, 68, 64, 64) - 1.0) < 1e-9, "45 degree slope");
+        check(PeakMath.slope(64, 64, 64, 64) == 0.0, "flat ground has no slope");
+        check(Math.abs(PeakMath.slope(64, 66, 60, 68) - 1.0) < 1e-9, "steeper axis wins");
+        check(PeakMath.Mode.parse("slope") == PeakMath.Mode.SLOPE && PeakMath.Mode.SLOPE.id().equals("slope"), "slope mode round trip");
         // height cache: one compute per 4x4 column, any block of the column hits it, a new world starts empty
         int[] calls = {0};
         Object w1 = new Object();

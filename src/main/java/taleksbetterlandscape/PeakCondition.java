@@ -106,6 +106,13 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                     own = height(f, x, z);
                     this.shared.own[slot] = own;
                 }
+                if (this.source.mode == Mode.SLOPE) {
+                    // 4 cached heights, no rings: cheap. min_relief still gates it so meadows are left alone.
+                    Relief around = this.shared.cells.computeIfAbsent(
+                        new CellKey(this.source.radius, Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)), k -> measure(f, k));
+                    double s = PeakMath.slope(height(f, x - 4, z), height(f, x + 4, z), height(f, x, z - 4), height(f, x, z + 4));
+                    return !around.tooLow(own, this.source.minRelief) && PeakMath.inRange(s, this.source.min, this.source.max);
+                }
                 Relief relief = this.shared.cells.computeIfAbsent(
                     new CellKey(this.source.radius, Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)),
                     k -> measure(f, k));
