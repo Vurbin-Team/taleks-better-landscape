@@ -70,7 +70,7 @@
                   "if_true": {
                     "type": "taleks-better-landscape:peak",
                     "mode": "slope",
-                    "min": 0.6,
+                    "min": 0.47,
                     "max": 4.0,
                     "min_relief": 22.0
                   },
@@ -314,7 +314,7 @@
                   "if_true": {
                     "type": "taleks-better-landscape:peak",
                     "mode": "slope",
-                    "min": 0.52,
+                    "min": 0.42,
                     "max": 4.0,
                     "min_relief": 22.0
                   },
@@ -567,7 +567,7 @@
                   "if_true": {
                     "type": "taleks-better-landscape:peak",
                     "mode": "slope",
-                    "min": 0.44,
+                    "min": 0.38,
                     "max": 4.0,
                     "min_relief": 22.0
                   },
@@ -820,7 +820,7 @@
                   "if_true": {
                     "type": "taleks-better-landscape:peak",
                     "mode": "slope",
-                    "min": 0.36,
+                    "min": 0.35,
                     "max": 4.0,
                     "min_relief": 22.0
                   },
@@ -1073,7 +1073,7 @@
                   "if_true": {
                     "type": "taleks-better-landscape:peak",
                     "mode": "slope",
-                    "min": 0.28,
+                    "min": 0.31,
                     "max": 4.0,
                     "min_relief": 22.0
                   },
@@ -1326,7 +1326,7 @@
                   "if_true": {
                     "type": "taleks-better-landscape:peak",
                     "mode": "slope",
-                    "min": 0.2,
+                    "min": 0.27,
                     "max": 4.0,
                     "min_relief": 22.0
                   },

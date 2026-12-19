@@ -21,7 +21,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * The maths lives in {@link PeakMath}; this class only feeds it heights from the vanilla noise router.
  *
  * Heights come from the noise router's preliminary_surface_level: a smooth estimate without the final jaggedness.
- * Peak and foot are measured once per 8x8 block cell, on rings around the cell centre.
+ * Peak and foot are measured once per 8x8 block cell, on rings around the cell centre, and blended between cell centres.
  * ponytail: nothing is cached across chunks, so cells on a chunk border are measured twice.
  */
 public record PeakCondition(Mode mode, double min, double max, double iceOffset, double minRelief, int radius)
@@ -65,10 +65,12 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
     /** What every peak condition of one chunk shares, so a rule with many peak checks measures each spot once. */
     private static final class Shared {
         final double[] own = new double[256];
+        final double[] slope = new double[256];
         final Map<CellKey, Relief> cells = new HashMap<>();
 
         Shared() {
             Arrays.fill(own, Double.NaN);
+            Arrays.fill(slope, Double.NaN);
         }
     }
 
@@ -79,6 +81,11 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
     // 1.21.1 has no preliminary_surface_level density function: the chunk noise sampler gives that height (4x4 block resolution)
     private static double height(MaterialRules.MaterialRuleContext ctx, int x, int z) {
         return HeightCache.get(ctx.noiseConfig, x, z, ctx.chunkNoiseSampler::estimateSurfaceHeight);
+    }
+
+    // same height, blended between the 4x4 cells (see HeightCache.smooth)
+    private static double smoothHeight(MaterialRules.MaterialRuleContext ctx, int x, int z) {
+        return HeightCache.smooth((a, b) -> HeightCache.get(ctx.noiseConfig, a, b, ctx.chunkNoiseSampler::estimateSurfaceHeight), x, z);
     }
 
     private static final class Condition extends MaterialRules.HorizontalLazyAbstractPredicate {
@@ -103,19 +110,20 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                 int slot = (x & 15) + (z & 15) * 16;
                 double own = this.shared.own[slot];
                 if (Double.isNaN(own)) {
-                    own = height(f, x, z);
+                    own = smoothHeight(f, x, z);
                     this.shared.own[slot] = own;
                 }
                 if (this.source.mode == Mode.SLOPE) {
-                    // 4 cached heights, no rings: cheap. min_relief still gates it so meadows are left alone.
-                    Relief around = this.shared.cells.computeIfAbsent(
-                        new CellKey(this.source.radius, Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)), k -> measure(f, k));
-                    double s = PeakMath.slope(height(f, x - 4, z), height(f, x + 4, z), height(f, x, z - 4), height(f, x, z + 4));
+                    // 4 smoothed heights, no rings: cheap. min_relief still gates it so meadows are left alone.
+                    Relief around = relief(f, x, z);
+                    double s = this.shared.slope[slot];
+                    if (Double.isNaN(s)) {
+                        s = PeakMath.slope(smoothHeight(f, x - 4, z), smoothHeight(f, x + 4, z), smoothHeight(f, x, z - 4), smoothHeight(f, x, z + 4));
+                        this.shared.slope[slot] = s;
+                    }
                     return !around.tooLow(own, this.source.minRelief) && PeakMath.inRange(s, this.source.min, this.source.max);
                 }
-                Relief relief = this.shared.cells.computeIfAbsent(
-                    new CellKey(this.source.radius, Math.floorDiv(x, CELL), Math.floorDiv(z, CELL)),
-                    k -> measure(f, k));
+                Relief relief = relief(f, x, z);
                 return PeakMath.matches(relief, own, this.source.mode, this.source.min, this.source.max,
                     this.source.iceOffset, this.source.minRelief);
             } catch (RuntimeException e) {
@@ -125,6 +133,32 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                 }
                 return false;
             }
+        }
+
+        /**
+         * Peak and foot of this column: the four nearest 8x8 cells' measurements blended by distance to their centres.
+         * One cell's value for the whole cell turned every relief gate and gradient line into 8x8 squares.
+         */
+        private Relief relief(MaterialRules.MaterialRuleContext f, int x, int z) {
+            int i = Math.floorDiv(x - CELL / 2, CELL);
+            int j = Math.floorDiv(z - CELL / 2, CELL);
+            double fx = (x - CELL / 2 - i * CELL) / (double) CELL;
+            double fz = (z - CELL / 2 - j * CELL) / (double) CELL;
+            Relief r00 = cell(f, i, j);
+            Relief r10 = cell(f, i + 1, j);
+            Relief r01 = cell(f, i, j + 1);
+            Relief r11 = cell(f, i + 1, j + 1);
+            if (r00.peak() > 1.0e8 || r10.peak() > 1.0e8 || r01.peak() > 1.0e8 || r11.peak() > 1.0e8) {
+                // a cell without a height estimate: do not spread its garbage into the neighbours, use the plain cell
+                return cell(f, Math.floorDiv(x, CELL), Math.floorDiv(z, CELL));
+            }
+            double peak = (r00.peak() * (1 - fx) + r10.peak() * fx) * (1 - fz) + (r01.peak() * (1 - fx) + r11.peak() * fx) * fz;
+            double foot = (r00.foot() * (1 - fx) + r10.foot() * fx) * (1 - fz) + (r01.foot() * (1 - fx) + r11.foot() * fx) * fz;
+            return new Relief(peak, foot);
+        }
+
+        private Relief cell(MaterialRules.MaterialRuleContext f, int cellX, int cellZ) {
+            return this.shared.cells.computeIfAbsent(new CellKey(this.source.radius, cellX, cellZ), k -> measure(f, k));
         }
 
         private static Relief measure(MaterialRules.MaterialRuleContext f, CellKey k) {

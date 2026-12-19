@@ -1,0 +1,15 @@
+{
+  "type": "lithostitched:wrap_density_function",
+  "target_function": "minecraft:overworld/caves/noodle",
+  "wrapper_function": {
+    "type": "minecraft:add",
+    "argument1": { "type": "lithostitched:wrapped_marker" },
+    "argument2": {
+      "type": "minecraft:y_clamped_gradient",
+      "from_y": 50,
+      "to_y": 58,
+      "from_value": 0,
+      "to_value": 64
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "lithostitched:force_placement",
+  "dimension": "minecraft:overworld",
+  "priority": 1005,
+  "biome": "minecraft:taiga",
+  "parameters": {
+    "taleks-better-landscape:mountain_mask": {
+      "min_inclusive": 0.12,
+      "max_inclusive": 0.3799
+    },
+    "temperature": {
+      "min_inclusive": -0.45,
+      "max_inclusive": 0.3
+    },
+    "humidity": {
+      "min_inclusive": -0.0999
+    },
+    "depth": {
+      "max_inclusive": 0.18
+    }
+  }
+}

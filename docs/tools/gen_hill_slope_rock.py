@@ -4,9 +4,10 @@ Run from the repo root: python docs/tools/gen_hill_slope_rock.py"""
 import copy, json
 
 DIR = "src/main/resources/data/taleks-better-landscape/lithostitched/worldgen_modifier/"
-SLOPE_SOLID, SLOPE_MAX, MIN_RELIEF = 0.60, 4.0, 22.0  # blocks per block; tune in game
-# soft edge: (min slope, noise threshold). The noise is ~N(0, 0.35), so thresholds 0.36 .. -0.36 give 15% .. 85% stone
-RAMP = [(0.52, -0.36), (0.44, -0.18), (0.36, 0.0), (0.28, 0.18), (0.20, 0.36)]
+SLOPE_SOLID, SLOPE_MAX, MIN_RELIEF = 0.47, 4.0, 22.0  # blocks per block (smooth slope, see HeightCache.smooth); tune in game
+# soft edge: (min slope, noise threshold). The noise is ~N(0, 0.35), so thresholds 0.36 .. -0.36 give 15% .. 85% stone.
+# Coverage matches the first approved version (solid 0.5 / half-scattered from 0.28 on the old blocky slope, which was ~0.05 higher)
+RAMP = [(0.42, -0.36), (0.38, -0.18), (0.35, 0.0), (0.31, 0.18), (0.27, 0.36)]
 
 rule = json.load(open(DIR + "hill_terraces.json"))
 gate = rule["surface_rule"]["then_run"]["then_run"]["then_run"]["then_run"]  # not(relief>=56) condition
