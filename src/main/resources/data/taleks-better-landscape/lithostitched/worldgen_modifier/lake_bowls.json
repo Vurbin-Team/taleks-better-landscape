@@ -1,0 +1,101 @@
+{
+  "type": "lithostitched:wrap_density_function",
+  "priority": 1060,
+  "target_function": "minecraft:overworld/offset",
+  "wrapper_function": {
+    "type": "minecraft:add",
+    "argument1": {
+      "type": "lithostitched:wrapped_marker"
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": -1,
+      "argument2": {
+        "type": "minecraft:mul",
+        "argument1": {
+          "type": "minecraft:blend_alpha"
+        },
+        "argument2": {
+          "type": "minecraft:range_choice",
+          "input": "taleks-better-landscape:lake_zone",
+          "min_inclusive": 0.001,
+          "max_exclusive": 2.0,
+          "when_in_range": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:mul",
+              "argument1": "taleks-better-landscape:lake_zone",
+              "argument2": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "argument1": 12.8,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": -0.39046875000000003,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -1,
+                      "argument2": {
+                        "type": "lithostitched:wrapped_marker"
+                      }
+                    }
+                  }
+                },
+                "min": 0,
+                "max": 1
+              }
+            },
+            "argument2": {
+              "type": "minecraft:max",
+              "argument1": 0,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "lithostitched:wrapped_marker"
+                },
+                "argument2": {
+                  "type": "minecraft:mul",
+                  "argument1": -1,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": -0.50375,
+                    "argument2": {
+                      "type": "minecraft:mul",
+                      "argument1": -0.0546875,
+                      "argument2": {
+                        "type": "minecraft:mul",
+                        "argument1": "taleks-better-landscape:lake_zone",
+                        "argument2": {
+                          "type": "minecraft:clamp",
+                          "input": {
+                            "type": "minecraft:mul",
+                            "argument1": 12.8,
+                            "argument2": {
+                              "type": "minecraft:add",
+                              "argument1": -0.39046875000000003,
+                              "argument2": {
+                                "type": "minecraft:mul",
+                                "argument1": -1,
+                                "argument2": {
+                                  "type": "lithostitched:wrapped_marker"
+                                }
+                              }
+                            }
+                          },
+                          "min": 0,
+                          "max": 1
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "when_out_of_range": 0
+        }
+      }
+    }
+  }
+}

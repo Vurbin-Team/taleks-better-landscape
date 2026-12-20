@@ -20,6 +20,13 @@ P = dict(
     RIDGE_ANGLE=25.0,      # degrees, same direction as the mountain ridges
     VALLEY_FLOOR_Y=66.0,   # open-land base is pulled toward this height
     VALLEY_PULL=0.6,       # 0 = vanilla inland height, 1 = everything squashed to VALLEY_FLOOR_Y
+    # stage 3: big mirror lakes = bowls pulled below sea level in valleys (vanilla fills any dip with water up to y=62)
+    LAKE_FREQ=0.0035,      # lake blobs ~300-400 blocks apart
+    LAKE_T50=0.376,        # noise value at the shoreline contour: 0.376 ~ 10.8% of the area, ~7% of open land after the valley filter
+    LAKE_WIDTH=0.2,        # noise range over which the bowl grows from nothing to full depth (bigger = gentler banks)
+    LAKE_DEPTH=7.0,        # blocks below sea level at the centre of the biggest lakes
+    LAKE_VALLEY_FULL_Y=68.0,  # lakes are full strength where the ground is at or below this height ...
+    LAKE_VALLEY_ZERO_Y=78.0,  # ... and none where it is at or above this (no lakes on hills)
 )
 
 NS = "taleks-better-landscape"
@@ -65,6 +72,7 @@ def main():
         "hill_warp":    simplex(0.004, 804, 2, 0.5),
         "hill_envelope": simplex(0.006, 805, 1, 0.5),
         "hill_kind":    simplex(0.0016, 806, 1, 0.5),
+        "lake_zone":    simplex(P["LAKE_FREQ"], 807, 2, 0.35),
     }
     for n, c in cfgs.items(): write("lithostitched/fast_noise_config", n, c)
 
@@ -105,6 +113,11 @@ def main():
     hills = lazy(ref("hill_zone"), mul(P["HILL_AMP"] * b, mul(ref("hill_zone"), ref("hill_shape"))))
     write("worldgen/density_function", "open_relief", flat(lazy(ref("open_land_mask"), mul(ref("open_land_mask"), add(meadow, hills)))))
 
+    # --- lakes: where the bowl applies (before the valley filter, which needs the terrain height) -------------
+    t0 = P["LAKE_T50"] - P["LAKE_WIDTH"] / 2
+    lake = smooth(clamp(mul(1 / P["LAKE_WIDTH"], add(noise("lake_zone"), -t0))))
+    write("worldgen/density_function", "lake_zone", flat(lazy(ref("open_land_mask"), mul(ref("open_land_mask"), lake))))
+
     # --- modifiers ---------------------------------------------------------------------------------------------
     marker = {"type": "lithostitched:wrapped_marker"}
     alpha = {"type": "minecraft:blend_alpha"}
@@ -118,6 +131,16 @@ def main():
         "type": "lithostitched:wrap_density_function", "priority": 900,
         "target_function": "minecraft:overworld/offset",
         "wrapper_function": add(marker, neg(mul(alpha, mul(mul(P["VALLEY_PULL"], ref("open_land_mask")), excess))))})
+
+    # lake bowls, after the meadows and hills (priority 1050): pull the terrain toward a floor below sea level
+    zero_off = SEA_OFFSET + (P["LAKE_VALLEY_ZERO_Y"] - 63.5) * b
+    valley = clamp(mul(1 / ((P["LAKE_VALLEY_ZERO_Y"] - P["LAKE_VALLEY_FULL_Y"]) * b), add(zero_off, neg(marker))))
+    m = mul(ref("lake_zone"), valley)
+    floor_off = add(SEA_OFFSET, mul(-P["LAKE_DEPTH"] * b, m))
+    write("lithostitched/worldgen_modifier", "lake_bowls", {
+        "type": "lithostitched:wrap_density_function", "priority": 1060,
+        "target_function": "minecraft:overworld/offset",
+        "wrapper_function": add(marker, neg(mul(alpha, lazy(ref("lake_zone"), mul(m, mx(0, add(marker, neg(floor_off))))))))})
 
 if __name__ == "__main__":
     main()

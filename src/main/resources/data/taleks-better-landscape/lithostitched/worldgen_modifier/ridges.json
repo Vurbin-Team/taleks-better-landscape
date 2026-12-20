@@ -15,9 +15,33 @@
               "type": "minecraft:mul",
               "argument1": 1.2,
               "argument2": {
-                "type": "lithostitched:fast_noise",
-                "config": "taleks-better-landscape:ridges",
-                "y_scale": 0
+                "type": "lithostitched:shift",
+                "input": {
+                  "type": "lithostitched:fast_noise",
+                  "config": "taleks-better-landscape:ridges",
+                  "y_scale": 0
+                },
+                "shift_x": {
+                  "type": "minecraft:mul",
+                  "argument1": 160.0,
+                  "argument2": {
+                    "type": "lithostitched:fast_noise",
+                    "config": "taleks-better-landscape:river_meander_x",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                },
+                "shift_y": 0,
+                "shift_z": {
+                  "type": "minecraft:mul",
+                  "argument1": 160.0,
+                  "argument2": {
+                    "type": "lithostitched:fast_noise",
+                    "config": "taleks-better-landscape:river_meander_z",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
               }
             },
             "min": -1,
