@@ -7,7 +7,7 @@ NS = "taleks-better-landscape:"
 BIOMES = ["forest", "birch_forest", "old_growth_birch_forest", "taiga", "old_growth_pine_taiga", "old_growth_spruce_taiga"]
 SEA = 62  # y of the first band; sea level is 63
 # (upper y of the band, noise value where the moss core starts). Lower value = more moss. Noise is ~N(0, 0.3).
-BANDS = [(68, 0.12), (76, 0.36)]  # shore band: ~35% moss, humid lowland band: ~12%
+BANDS = [(68, 0.28), (76, 0.47)]  # shore band: ~18% moss, humid lowland band: ~6%
 EDGE = 0.04  # width of one dithered edge step
 DITHER = [-0.283, -0.086, 0.086, 0.284]  # 79% .. 21% of columns, as in forest_floor.json
 

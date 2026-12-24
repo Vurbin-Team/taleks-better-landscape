@@ -73,7 +73,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.12,
+                          "min_threshold": 0.28,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -88,7 +88,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.08,
+                          "min_threshold": 0.24,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -112,7 +112,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.04,
+                          "min_threshold": 0.2,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -136,7 +136,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.0,
+                          "min_threshold": 0.16,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -160,7 +160,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": -0.04,
+                          "min_threshold": 0.12,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -214,7 +214,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.36,
+                          "min_threshold": 0.47,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -229,7 +229,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.32,
+                          "min_threshold": 0.43,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -253,7 +253,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.28,
+                          "min_threshold": 0.39,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -277,7 +277,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.24,
+                          "min_threshold": 0.35,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
@@ -301,7 +301,7 @@
                         "if_true": {
                           "type": "minecraft:noise_threshold",
                           "noise": "taleks-better-landscape:forest_wet",
-                          "min_threshold": 0.2,
+                          "min_threshold": 0.31,
                           "max_threshold": 100000000.0
                         },
                         "then_run": {
