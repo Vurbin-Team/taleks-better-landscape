@@ -4,7 +4,8 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"DensityHashMixin",
-		"ParameterMapMixin"
+		"ParameterMapMixin",
+		"SharedSurfaceHeightMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

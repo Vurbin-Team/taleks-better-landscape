@@ -106,7 +106,17 @@ Open guideline questions: lake rarity; how new meadows/hills meet `cherry_grove`
 - Этапы: biomes 48%, noise 22%, surface 9.5%, features 8.6%, carvers 5.7%, structures 2.9%.
 - ПК: RAM 14.3/15.9 ГБ, heap max 4 ГБ, msptMax 2162 мс, TPS 17.9. Ванильного профиля для сравнения нет.
 
-## Оптимизация 2 (по профилю, 25.12), НЕ компилировалась и не проверялась в игре
+## Оптимизация 2 (по профилю, 25.12): собралась, в игре работает (владелец, 26.12)
 - `mixin/DensityHashMixin`: кэш hashCode в 16 record-классах density functions (ваниль + Lithostitched). Ожидаемая цель: 30% CPU воркеров (без equals меньше). Если мир/игра падает на mixin, прислать лог.
 - `FlatGroundPlacement` (`taleks-better-landscape:flat_ground`) вместо lithostitched grid+height_filter в трёх placed_feature камней: читает heightmap WORLD_SURFACE_WG. Проверить, что камни на месте.
 - Дальше: новый spark-профиль в тех же условиях (60 с), сравнить.
+
+### Профиль 26.12 (GfGLZu3s1q), сравнение с ZsxSeh4sYI. Доли CPU воркеров, местность могла отличаться
+- hash/equals 30.5 -> 11.8% (hash 24 -> 5.8, equals 6.5 -> 6.0). Проверка камней 6.5 -> 0. ParameterMap.matches 9.7 -> 1.1 (причина неизвестна, не наша правка).
+- estimateSurfaceHeight 15 -> 32%: аквиферы ~28% (ваниль/C2ME), PeakCondition 4.1%. FNL noise ~17% self.
+- Чанков загружено 458-496 против 283-290. Скорость напрямую не измерена.
+
+## Оптимизация 3 (26.12), НЕ компилировалась и не проверялась в игре
+- `mixin/SharedSurfaceHeightMixin`: estimateSurfaceHeight теперь общий для всех чанков (HeightCache), кроме blending у старых чанков. Цель: часть из 32% CPU. Рельеф должен быть тем же.
+- Проверить: сборка, тот же сид даёт тот же мир (вода в пещерах, камень на склонах), новый профиль.
+- Не трогали: FNL noise (~17%, меняет мир), equals (6%).
