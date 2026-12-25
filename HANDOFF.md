@@ -8,12 +8,14 @@
 ## Сейчас ждём от владельца
 1. Собрать последний архив и запустить мир с C2ME. В логе должно быть `Disabling config vanillaWorldGenOptimizations.useDensityFunctionCompiler`.
 2. Снять профиль: `/spark profiler start --thread * --interval 10 --timeout 60`, лететь в новые чанки, прислать `.sparkprofile` в zip.
-3. Проверить в новых чанках: горные ручьи, песчаные полки у океана, камень на склонах.
+3. Проверить в новых чанках: горные ручьи, песчаные полки у океана, камень на склонах, скалистые бухты (нет ли ступеньки с одной стороны).
+4. Найти в `latest.log` строку `far chunk` (запись фичи за пределы разрешённой области). Если есть, прислать.
 
 ## Состояние
 - Проверено владельцем в игре: камень на склонах (до оптимизации), подстилка леса, пруды и болотистые луга.
 - Не проверено в игре: зоны типов леса, большие озёра, реки с меандрами, noodle-пещеры, горные ручьи (собирались, мир упал из-за C2ME).
 - Не компилировалось: оптимизация (проход 1, `docs/WORLDGEN_OPTIMIZATION_REPORT_RU.md`).
+- Исправлено 25.12, не компилировалось с Minecraft: скалистые бухты писали за область 3x3 чанка. `CoveBoundsCheck` проходит.
 - Дальше по плану: после проверки ручьёв этап 4 гайдлайна (горы). Порт на новые версии в самом конце.
 
 ---
@@ -91,3 +93,7 @@ Open guideline questions: lake rarity; how new meadows/hills meet `cherry_grove`
   Workaround: `custom.c2me:incompatibleConfig` in fabric.mod.json disables only C2ME's density function compiler. Not confirmed in game. Offending function not identified
   (the trace passes through lithostitched:mix, the failure itself is in a cache node). Keeping DFC would need bisection in game.
 - 2026-12-25 optimisation pass 1 (docs/WORLDGEN_OPTIMIZATION_REPORT_RU.md): HeightCache per-world tables, ShoreShelf early exit, small allocations. Not compiled against Minecraft, no profile. OptimizationCheck passes. Next: spark worker profile.
+- 2026-12-25 cove bounds fix: `CoveMath.WRITE_MIN`=16; plan() skips window columns below it and fades the lift towards it. Before: 44% of synthetic coves
+  planned TERRAIN blend columns up to 5 blocks outside the 3x3 write area (never sand). Check: `CoveBoundsCheck`. Pond and brook bounds reviewed by reading: inside.
+- Статус AI_AGENT_WORLDGEN_OPTIMIZATION_PROMPT.md: выполнен НЕ весь. Нет: замеров, сборки и тестов в игре, Pond/Brook, глубокой проверки RockyCove, анализа density functions и surface rules,
+  проверки Lithostitched 1.8.0 / mixin, причины C2ME DFC. Дальше: по профилю владельца.
