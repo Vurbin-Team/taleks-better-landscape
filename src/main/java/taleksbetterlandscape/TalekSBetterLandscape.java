@@ -27,6 +27,8 @@ public class TalekSBetterLandscape implements ModInitializer {
 		Registry.register(Registries.FEATURE, id("pond"), new PondFeature());
 		Registry.register(Registries.FEATURE, id("brook"), new BrookFeature());
 
+		Registry.register(Registries.PLACEMENT_MODIFIER_TYPE, id("flat_ground"), FlatGroundPlacement.TYPE);
+
 		// surface rule condition for mountain snow, ice and the rock gradient (see mountain_blocks.json)
 		Registry.register(Registries.MATERIAL_CONDITION, id("peak"), PeakCondition.CODEC.codec());
 

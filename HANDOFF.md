@@ -97,3 +97,16 @@ Open guideline questions: lake rarity; how new meadows/hills meet `cherry_grove`
   planned TERRAIN blend columns up to 5 blocks outside the 3x3 write area (never sand). Check: `CoveBoundsCheck`. Pond and brook bounds reviewed by reading: inside.
 - Статус AI_AGENT_WORLDGEN_OPTIMIZATION_PROMPT.md: выполнен НЕ весь. Нет: замеров, сборки и тестов в игре, Pond/Brook, глубокой проверки RockyCove, анализа density functions и surface rules,
   проверки Lithostitched 1.8.0 / mixin, причины C2ME DFC. Дальше: по профилю владельца.
+
+## Профиль 25.12 (ZsxSeh4sYI.sparkprofile, 60 с, 5 c2me-worker заняты ~100%, DFC выключен). Доли CPU воркеров, пересекаются
+- hashCode/equals density functions 30.5% (ChunkNoiseSampler.getActualDensityFunction -> HashMap). Кандидат №1: кэшировать hashCode (mixin).
+- estimateSurfaceHeight в аквиферах 14% (ваниль). ParameterMap.matches (биом-инжекторы Lithostitched) 9.7%.
+- lithostitched grid + height_filter 6.5%: stylized_rock, windswept_boulder, windswept_boulder_dense. Кандидат №2: проверка по готовой heightmap.
+- Весь Java-код мода 1.6% (PeakCondition 1.5%). Fast noise 7.8%.
+- Этапы: biomes 48%, noise 22%, surface 9.5%, features 8.6%, carvers 5.7%, structures 2.9%.
+- ПК: RAM 14.3/15.9 ГБ, heap max 4 ГБ, msptMax 2162 мс, TPS 17.9. Ванильного профиля для сравнения нет.
+
+## Оптимизация 2 (по профилю, 25.12), НЕ компилировалась и не проверялась в игре
+- `mixin/DensityHashMixin`: кэш hashCode в 16 record-классах density functions (ваниль + Lithostitched). Ожидаемая цель: 30% CPU воркеров (без equals меньше). Если мир/игра падает на mixin, прислать лог.
+- `FlatGroundPlacement` (`taleks-better-landscape:flat_ground`) вместо lithostitched grid+height_filter в трёх placed_feature камней: читает heightmap WORLD_SURFACE_WG. Проверить, что камни на месте.
+- Дальше: новый spark-профиль в тех же условиях (60 с), сравнить.

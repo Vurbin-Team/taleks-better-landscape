@@ -24,22 +24,8 @@
       }
     },
     {
-      "type": "lithostitched:condition",
-      "condition": {
-        "type": "lithostitched:grid",
-        "radius": 4,
-        "distance_between_points": 4,
-        "allowed_count": 9,
-        "condition": {
-          "type": "lithostitched:height_filter",
-          "range_type": "heightmap_relative",
-          "heightmap": "WORLD_SURFACE_WG",
-          "permitted_range": [
-            -2,
-            2
-          ]
-        }
-      }
+      "type": "taleks-better-landscape:flat_ground",
+      "max_delta": 2
     },
     {
       "type": "lithostitched:offset",
