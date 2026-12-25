@@ -42,19 +42,30 @@ public class ShoreShelfFeature extends Feature<DefaultFeatureConfig> {
 		boolean[][] water = new boolean[W][W];
 		boolean[][] known = new boolean[W][W];
 		BlockPos.Mutable p = new BlockPos.Mutable();
+		// each chunk of the snapshot is looked up once, not once per column
+		Chunk[] chunks = new Chunk[9];
+		int baseX = (ox - R) >> 4;
+		int baseZ = (oz - R) >> 4;
+		boolean anyLand = false;
 		for (int i = 0; i < W; i++) {
 			for (int j = 0; j < W; j++) {
 				int x = ox - R + i;
 				int z = oz - R + j;
-				if (!level.isChunkLoaded(x >> 4, z >> 4)) continue;
-				Chunk c = level.getChunk(p.set(x, 0, z));
+				int slot = ((x >> 4) - baseX) * 3 + ((z >> 4) - baseZ);
+				Chunk c = chunks[slot];
+				if (c == null) {
+					if (!level.isChunkLoaded(x >> 4, z >> 4)) continue;
+					chunks[slot] = c = level.getChunk(x >> 4, z >> 4);
+				}
 				int f = c.sampleHeightmap(Heightmap.Type.OCEAN_FLOOR_WG, x, z);
 				int s = c.sampleHeightmap(Heightmap.Type.WORLD_SURFACE_WG, x, z);
 				floor[i][j] = f - 1;
 				water[i][j] = s > f;
 				known[i][j] = true;
+				anyLand |= !water[i][j];
 			}
 		}
+		if (!anyLand) return true; // open ocean: no shore within reach
 
 		for (int i = R; i < R + 16; i++) {
 			for (int j = R; j < R + 16; j++) {
@@ -63,17 +74,7 @@ public class ShoreShelfFeature extends Feature<DefaultFeatureConfig> {
 				int z = oz - R + j;
 				if (!level.getBiome(p.set(x, SEA - 1, z)).isIn(OCEAN)) continue;
 
-				int best = R * R + 1;
-				for (int di = -R; di <= R; di++) {
-					for (int dj = -R; dj <= R; dj++) {
-						int d2 = di * di + dj * dj;
-						if (d2 >= best) continue;
-						int a = i + di;
-						int b = j + dj;
-						if (a < 0 || b < 0 || a >= W || b >= W) continue;
-						if (known[a][b] && !water[a][b]) best = d2;
-					}
-				}
+				int best = ShelfMath.nearestLandSq(water, known, i, j);
 				if (best > R * R) continue;
 
 				int top = ShelfMath.top(floor[i][j], best);

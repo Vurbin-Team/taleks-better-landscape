@@ -28,6 +28,8 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
         implements MaterialRules.MaterialCondition {
 
     private static final int CELL = 8;
+    // ring offsets per radius (only the radii written in the JSON rules), read-only once built
+    private static final Map<Integer, int[][]> OFFSETS = new java.util.concurrent.ConcurrentHashMap<>();
 
     private static final Codec<Mode> MODE = Codec.STRING.comapFlatMap(s -> {
         try {
@@ -83,20 +85,18 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
         return HeightCache.get(ctx.noiseConfig, x, z, ctx.chunkNoiseSampler::estimateSurfaceHeight);
     }
 
-    // same height, blended between the 4x4 cells (see HeightCache.smooth)
-    private static double smoothHeight(MaterialRules.MaterialRuleContext ctx, int x, int z) {
-        return HeightCache.smooth((a, b) -> HeightCache.get(ctx.noiseConfig, a, b, ctx.chunkNoiseSampler::estimateSurfaceHeight), x, z);
-    }
-
     private static final class Condition extends MaterialRules.HorizontalLazyAbstractPredicate {
         private final PeakCondition source;
         private final MaterialRules.MaterialRuleContext ctx;
         private final Shared shared;
+        private final java.util.function.IntBinaryOperator cached;
 
         private Condition(MaterialRules.MaterialRuleContext context, PeakCondition source) {
             super(context);
             this.source = source;
             this.ctx = context;
+            java.util.function.IntBinaryOperator estimate = context.chunkNoiseSampler::estimateSurfaceHeight;
+            this.cached = (a, b) -> HeightCache.get(context.noiseConfig, a, b, estimate);
             this.shared = SHARED.computeIfAbsent(context, c -> new Shared());
         }
 
@@ -110,7 +110,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                 int slot = (x & 15) + (z & 15) * 16;
                 double own = this.shared.own[slot];
                 if (Double.isNaN(own)) {
-                    own = smoothHeight(f, x, z);
+                    own = HeightCache.smooth(this.cached, x, z);
                     this.shared.own[slot] = own;
                 }
                 if (this.source.mode == Mode.SLOPE) {
@@ -118,7 +118,8 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                     Relief around = relief(f, x, z);
                     double s = this.shared.slope[slot];
                     if (Double.isNaN(s)) {
-                        s = PeakMath.slope(smoothHeight(f, x - 4, z), smoothHeight(f, x + 4, z), smoothHeight(f, x, z - 4), smoothHeight(f, x, z + 4));
+                        s = PeakMath.slope(HeightCache.smooth(this.cached, x - 4, z), HeightCache.smooth(this.cached, x + 4, z),
+                            HeightCache.smooth(this.cached, x, z - 4), HeightCache.smooth(this.cached, x, z + 4));
                         this.shared.slope[slot] = s;
                     }
                     return !around.tooLow(own, this.source.minRelief) && PeakMath.inRange(s, this.source.min, this.source.max);
@@ -164,7 +165,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
         private static Relief measure(MaterialRules.MaterialRuleContext f, CellKey k) {
             int cx = k.cellX() * CELL + CELL / 2;
             int cz = k.cellZ() * CELL + CELL / 2;
-            int[][] offsets = PeakMath.offsets(k.radius());
+            int[][] offsets = OFFSETS.computeIfAbsent(k.radius(), PeakMath::offsets);
             double[] heights = new double[offsets.length + 1];
             heights[0] = height(f, cx, cz);
             for (int i = 0; i < offsets.length; i++) {

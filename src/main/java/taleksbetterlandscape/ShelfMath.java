@@ -18,6 +18,30 @@ final class ShelfMath {
 	/** Most blocks the shelf may rise above the natural floor: sand + 3 packed mud + 1 stone. */
 	static final int MAX_FILL = 5;
 
+	/** offsets within R as {dx, dz, distSq}, nearest first */
+	private static final int[][] NEAR = near();
+
+	private static int[][] near() {
+		java.util.List<int[]> out = new java.util.ArrayList<>();
+		for (int a = -R; a <= R; a++) {
+			for (int b = -R; b <= R; b++) {
+				if (a * a + b * b <= R * R) out.add(new int[] {a, b, a * a + b * b});
+			}
+		}
+		out.sort(java.util.Comparator.comparingInt(o -> o[2]));
+		return out.toArray(new int[0][]);
+	}
+
+	/** Squared distance from (i, j) to the nearest known land column within R, or R*R+1 if there is none. */
+	static int nearestLandSq(boolean[][] water, boolean[][] known, int i, int j) {
+		for (int[] o : NEAR) {
+			int a = i + o[0];
+			int b = j + o[1];
+			if (a >= 0 && b >= 0 && a < water.length && b < water[a].length && known[a][b] && !water[a][b]) return o[2];
+		}
+		return R * R + 1;
+	}
+
 	private ShelfMath() {
 	}
 

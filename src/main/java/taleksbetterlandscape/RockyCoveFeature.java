@@ -34,6 +34,8 @@ public class RockyCoveFeature extends Feature<DefaultFeatureConfig> {
 	private static final int MAX_Y = 300;
 	private static final boolean DEBUG = Boolean.getBoolean("taleks.coveDebug");
 
+	private static final int[][] N4 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+
 	public RockyCoveFeature() {
 		super(DefaultFeatureConfig.CODEC);
 	}
@@ -164,8 +166,7 @@ public class RockyCoveFeature extends Feature<DefaultFeatureConfig> {
 
 	private static int lowestNeighbour(CoveMath.Plan plan, int[][] top, boolean[][] known, int i, int j, int self) {
 		int low = self;
-		int[][] n4 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-		for (int[] d : n4) {
+		for (int[] d : N4) {
 			int a = i + d[0];
 			int b = j + d[1];
 			if (a < 0 || b < 0 || a >= W || b >= W || !known[a][b]) continue;
