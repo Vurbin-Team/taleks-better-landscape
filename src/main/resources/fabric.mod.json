@@ -16,6 +16,9 @@
   "mixins": [
     "taleks-better-landscape.mixins.json"
   ],
+  "custom": {
+    "c2me:incompatibleConfig": ["vanillaWorldGenOptimizations.useDensityFunctionCompiler"]
+  },
   "depends": {
     "fabricloader": ">=0.18.4",
     "minecraft": "1.21.1",
