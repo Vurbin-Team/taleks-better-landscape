@@ -9,7 +9,17 @@ SLOPE_SOLID, SLOPE_MAX, MIN_RELIEF = 0.47, 4.0, 22.0  # blocks per block (smooth
 # Coverage matches the first approved version (solid 0.5 / half-scattered from 0.28 on the old blocky slope, which was ~0.05 higher)
 RAMP = [(0.42, -0.36), (0.38, -0.18), (0.35, 0.0), (0.31, 0.18), (0.27, 0.36)]
 
+FLAT_BELOW = 1.0  # rock only where the real blocks climb 1 per block or more (both hill rules)
+
 rule = json.load(open(DIR + "hill_terraces.json"))
+if rule["surface_rule"]["if_true"].get("mode") == "surface_slope":  # unwrap the flatness gate
+    rule["surface_rule"] = rule["surface_rule"]["then_run"]
+
+def gated(r):
+    return {"type": "minecraft:condition", "if_true": {"type": "taleks-better-landscape:peak", "mode": "surface_slope",
+            "min": FLAT_BELOW}, "then_run": r}
+
+terraces = copy.deepcopy(rule)
 gate = rule["surface_rule"]["then_run"]["then_run"]["then_run"]["then_run"]  # not(relief>=56) condition
 branch_a = gate["then_run"]["sequence"][0]["then_run"]["sequence"][0]  # lithostitched:slope [1,256]
 assert branch_a["if_true"]["type"] == "lithostitched:slope"
@@ -41,4 +51,7 @@ gate["then_run"] = {"type": "minecraft:sequence", "sequence": [
     {"type": "minecraft:condition", "if_true": slope(SLOPE_SOLID), "then_run": gradient},
     *[dithered(m, t) for m, t in RAMP]]}
 rule["priority"] = 925
+rule["surface_rule"] = gated(rule["surface_rule"])
+terraces["surface_rule"] = gated(terraces["surface_rule"])
 json.dump(rule, open(DIR + "hill_slope_rock.json", "w"), indent=2)
+json.dump(terraces, open(DIR + "hill_terraces.json", "w"), indent=2)

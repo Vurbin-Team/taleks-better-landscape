@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.util.dynamic.CodecHolder;
+import net.minecraft.world.Heightmap;
 import net.minecraft.world.gen.surfacebuilder.MaterialRules;
 import taleksbetterlandscape.PeakMath.Mode;
 import taleksbetterlandscape.PeakMath.Relief;
@@ -107,6 +108,11 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                 MaterialRules.MaterialRuleContext f = this.ctx;
                 int x = this.ctx.blockX;
                 int z = this.ctx.blockZ;
+                if (this.source.mode == Mode.SURFACE) {
+                    return PeakMath.inRange(PeakMath.surfaceSlope(
+                        (a, b) -> f.chunk.sampleHeightmap(Heightmap.Type.OCEAN_FLOOR_WG, a, b), x & 15, z & 15),
+                        this.source.min, this.source.max);
+                }
                 int slot = (x & 15) + (z & 15) * 16;
                 double own = this.shared.own[slot];
                 if (Double.isNaN(own)) {

@@ -91,6 +91,17 @@ public final class PeakMathCheck {
         check(HeightCache.get(w1, 0, 0, (x, z) -> Integer.MAX_VALUE) == Integer.MAX_VALUE
             && HeightCache.get(w1, 0, 0, (x, z) -> 1) == Integer.MAX_VALUE, "no-surface marker survives the cache");
         check(HeightCache.get(new Object(), 100, -37, (x, z) -> 55) == 55, "other world must not see old heights");
+        // real surface: only 1 block per block or steeper counts, wherever the column sits in its chunk
+        for (int x = 0; x < 16; x++) {
+            double flat = PeakMath.surfaceSlope((a, b) -> 70, x, 8);
+            double tread2 = PeakMath.surfaceSlope((a, b) -> 70 + a / 2, x, 8);
+            double ledge = PeakMath.surfaceSlope((a, b) -> b < 9 ? 70 : 60, x, 8);
+            double one = PeakMath.surfaceSlope((a, b) -> 70 + b, x, 8);
+            double diagonal = PeakMath.surfaceSlope((a, b) -> 70 + a + b, x, 8);
+            if (flat != 0 || tread2 != 0 || ledge != 0 || one != 1 || diagonal != 1) {
+                throw new AssertionError("surfaceSlope " + x + ": " + flat + " " + tread2 + " " + ledge + " " + one + " " + diagonal);
+            }
+        }
         System.out.println("PeakMathCheck OK");
     }
 }
