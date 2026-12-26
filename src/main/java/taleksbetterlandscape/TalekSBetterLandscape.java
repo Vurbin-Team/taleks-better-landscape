@@ -26,6 +26,7 @@ public class TalekSBetterLandscape implements ModInitializer {
 		Registry.register(Registries.FEATURE, id("rocky_cove"), new RockyCoveFeature());
 		Registry.register(Registries.FEATURE, id("pond"), new PondFeature());
 		Registry.register(Registries.FEATURE, id("brook"), new BrookFeature());
+		Registry.register(Registries.FEATURE, id("arch"), new ArchFeature());
 
 		Registry.register(Registries.PLACEMENT_MODIFIER_TYPE, id("flat_ground"), FlatGroundPlacement.TYPE);
 
