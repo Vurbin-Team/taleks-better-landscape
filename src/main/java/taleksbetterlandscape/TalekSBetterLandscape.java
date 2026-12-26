@@ -28,6 +28,9 @@ public class TalekSBetterLandscape implements ModInitializer {
 		Registry.register(Registries.FEATURE, id("brook"), new BrookFeature());
 		Registry.register(Registries.FEATURE, id("arch"), new ArchFeature());
 
+		// height layers that are reused: walked and computed once (see SharedDensityFunction)
+		Registry.register(Registries.DENSITY_FUNCTION_TYPE, id("shared"), SharedDensityFunction.CODEC_HOLDER.codec());
+
 		Registry.register(Registries.PLACEMENT_MODIFIER_TYPE, id("flat_ground"), FlatGroundPlacement.TYPE);
 
 		// surface rule condition for mountain snow, ice and the rock gradient (see mountain_blocks.json)

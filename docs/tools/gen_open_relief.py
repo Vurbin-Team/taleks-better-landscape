@@ -6,6 +6,7 @@ Writes JSON into src/main/resources/data/taleks-better-landscape/. All knobs are
 1 block of terrain height == 1/128 of `minecraft:overworld/offset`; sea level (y~63.5) == offset -0.50375.
 """
 import json, math, os
+from share import share
 
 P = dict(
     MEADOW_AMP=8.0,        # blocks, 95th percentile of the meadow waves (guideline: +-8..12)
@@ -57,6 +58,7 @@ def simplex(freq, salt, octaves, gain):
             "octaves": octaves, "lacunarity": 2.0, "gain": gain}
 
 def write(folder, name, obj):
+    obj = share(folder, obj)
     path = os.path.join(ROOT, folder, name + ".json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8", newline="\n") as f:

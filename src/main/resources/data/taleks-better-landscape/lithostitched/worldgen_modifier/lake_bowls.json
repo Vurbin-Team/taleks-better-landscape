@@ -5,7 +5,10 @@
   "wrapper_function": {
     "type": "minecraft:add",
     "argument1": {
-      "type": "lithostitched:wrapped_marker"
+      "type": "taleks-better-landscape:shared",
+      "argument": {
+        "type": "lithostitched:wrapped_marker"
+      }
     },
     "argument2": {
       "type": "minecraft:mul",
@@ -37,7 +40,10 @@
                       "type": "minecraft:mul",
                       "argument1": -1,
                       "argument2": {
-                        "type": "lithostitched:wrapped_marker"
+                        "type": "taleks-better-landscape:shared",
+                        "argument": {
+                          "type": "lithostitched:wrapped_marker"
+                        }
                       }
                     }
                   }
@@ -52,7 +58,10 @@
               "argument2": {
                 "type": "minecraft:add",
                 "argument1": {
-                  "type": "lithostitched:wrapped_marker"
+                  "type": "taleks-better-landscape:shared",
+                  "argument": {
+                    "type": "lithostitched:wrapped_marker"
+                  }
                 },
                 "argument2": {
                   "type": "minecraft:mul",
@@ -78,7 +87,10 @@
                                 "type": "minecraft:mul",
                                 "argument1": -1,
                                 "argument2": {
-                                  "type": "lithostitched:wrapped_marker"
+                                  "type": "taleks-better-landscape:shared",
+                                  "argument": {
+                                    "type": "lithostitched:wrapped_marker"
+                                  }
                                 }
                               }
                             }
