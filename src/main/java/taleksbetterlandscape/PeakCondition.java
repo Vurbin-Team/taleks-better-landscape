@@ -120,15 +120,15 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                     this.shared.own[slot] = own;
                 }
                 if (this.source.mode == Mode.SLOPE) {
-                    // 4 smoothed heights, no rings: cheap. min_relief still gates it so meadows are left alone.
-                    Relief around = relief(f, x, z);
+                    // 4 smoothed heights first: cheap, and most columns are too flat. Only the rest measure the rings.
                     double s = this.shared.slope[slot];
                     if (Double.isNaN(s)) {
                         s = PeakMath.slope(HeightCache.smooth(this.cached, x - 4, z), HeightCache.smooth(this.cached, x + 4, z),
                             HeightCache.smooth(this.cached, x, z - 4), HeightCache.smooth(this.cached, x, z + 4));
                         this.shared.slope[slot] = s;
                     }
-                    return !around.tooLow(own, this.source.minRelief) && PeakMath.inRange(s, this.source.min, this.source.max);
+                    return PeakMath.inRange(s, this.source.min, this.source.max)
+                        && !relief(f, x, z).tooLow(own, this.source.minRelief);
                 }
                 Relief relief = relief(f, x, z);
                 return PeakMath.matches(relief, own, this.source.mode, this.source.min, this.source.max,

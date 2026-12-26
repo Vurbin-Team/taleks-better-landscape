@@ -9,19 +9,19 @@
       {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "minecraft:jagged_peaks",
-            "minecraft:frozen_peaks",
-            "minecraft:stony_peaks",
-            "minecraft:snowy_slopes",
-            "minecraft:grove"
-          ]
+          "type": "minecraft:steep"
         },
         "then_run": {
           "type": "minecraft:condition",
           "if_true": {
-            "type": "minecraft:steep"
+            "type": "minecraft:biome",
+            "biome_is": [
+              "minecraft:jagged_peaks",
+              "minecraft:frozen_peaks",
+              "minecraft:stony_peaks",
+              "minecraft:snowy_slopes",
+              "minecraft:grove"
+            ]
           },
           "then_run": {
             "type": "minecraft:sequence",
@@ -131,12 +131,11 @@
       {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:biome",
-          "biome_is": [
-            "minecraft:jagged_peaks",
-            "minecraft:frozen_peaks",
-            "minecraft:stony_peaks"
-          ]
+          "type": "minecraft:stone_depth",
+          "offset": 0,
+          "surface_type": "floor",
+          "add_surface_depth": true,
+          "secondary_depth_range": 0
         },
         "then_run": {
           "type": "minecraft:condition",
@@ -159,11 +158,12 @@
             "then_run": {
               "type": "minecraft:condition",
               "if_true": {
-                "type": "minecraft:stone_depth",
-                "offset": 0,
-                "surface_type": "floor",
-                "add_surface_depth": true,
-                "secondary_depth_range": 0
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "minecraft:jagged_peaks",
+                  "minecraft:frozen_peaks",
+                  "minecraft:stony_peaks"
+                ]
               },
               "then_run": {
                 "type": "minecraft:sequence",
@@ -213,15 +213,7 @@
       {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:not",
-          "invert": {
-            "type": "minecraft:biome",
-            "biome_is": [
-              "minecraft:badlands",
-              "minecraft:eroded_badlands",
-              "minecraft:wooded_badlands"
-            ]
-          }
+          "type": "minecraft:steep"
         },
         "then_run": {
           "type": "minecraft:condition",
@@ -234,7 +226,15 @@
           "then_run": {
             "type": "minecraft:condition",
             "if_true": {
-              "type": "minecraft:steep"
+              "type": "minecraft:not",
+              "invert": {
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands"
+                ]
+              }
             },
             "then_run": {
               "type": "minecraft:sequence",
@@ -345,15 +345,7 @@
       {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:not",
-          "invert": {
-            "type": "minecraft:biome",
-            "biome_is": [
-              "minecraft:badlands",
-              "minecraft:eroded_badlands",
-              "minecraft:wooded_badlands"
-            ]
-          }
+          "type": "minecraft:steep"
         },
         "then_run": {
           "type": "minecraft:condition",
@@ -366,7 +358,15 @@
           "then_run": {
             "type": "minecraft:condition",
             "if_true": {
-              "type": "minecraft:steep"
+              "type": "minecraft:not",
+              "invert": {
+                "type": "minecraft:biome",
+                "biome_is": [
+                  "minecraft:badlands",
+                  "minecraft:eroded_badlands",
+                  "minecraft:wooded_badlands"
+                ]
+              }
             },
             "then_run": {
               "type": "minecraft:sequence",

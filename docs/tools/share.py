@@ -27,12 +27,37 @@ def share(folder, obj):
         return {**obj, "wrapper_function": wrap_markers(obj["wrapper_function"])}
     return obj
 
+def cost(c):
+    """How soon a surface condition should be asked: cheap ones that reject most blocks first."""
+    if c["type"] == "minecraft:not": c = c["invert"]
+    kind = c["type"].split(":")[1]
+    if kind == "peak":
+        return 0 if c["mode"] == "surface_slope" else 6  # per column heightmap vs height rings
+    return {"stone_depth": 1, "water": 2, "y_above": 2, "above_preliminary_surface": 3, "steep": 3,
+            "noise_threshold": 4, "slope": 4, "biome": 5}[kind]
+
+def order(rule):
+    """Nested conditions are a plain AND, so any order paints the same blocks. A biome check under the ground
+    costs a biome lookup per block, so it goes after the checks that are almost free."""
+    if isinstance(rule, list): return [order(r) for r in rule]
+    if not isinstance(rule, dict): return rule
+    if rule.get("type") != "minecraft:condition": return {k: order(v) for k, v in rule.items()}
+    chain = []
+    while isinstance(rule, dict) and rule.get("type") == "minecraft:condition":
+        chain.append(rule["if_true"]); rule = rule["then_run"]
+    rule = order(rule)
+    for c in reversed(sorted(chain, key=cost)):
+        rule = {"type": "minecraft:condition", "if_true": c, "then_run": rule}
+    return rule
+
 def main():
     root = "src/main/resources/data/taleks-better-landscape"
     for folder in ("worldgen/density_function", "lithostitched/worldgen_modifier"):
         for path in glob.glob(f"{root}/{folder}/*.json"):
             with open(path, encoding="utf-8") as f: old = json.load(f)
             new = share(folder, old)
+            if "surface_rule" in new:
+                new = {**new, "surface_rule": order(new["surface_rule"])}
             if new != old:
                 with open(path, "w", encoding="utf-8", newline="\n") as f:
                     json.dump(new, f, indent=2); f.write("\n")

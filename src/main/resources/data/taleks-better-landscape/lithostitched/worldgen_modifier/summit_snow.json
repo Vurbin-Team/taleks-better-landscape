@@ -7,47 +7,47 @@
   "surface_rule": {
     "type": "minecraft:condition",
     "if_true": {
-      "type": "minecraft:biome",
-      "biome_is": [
-        "minecraft:jagged_peaks",
-        "minecraft:frozen_peaks",
-        "minecraft:stony_peaks",
-        "minecraft:snowy_slopes",
-        "minecraft:grove",
-        "minecraft:meadow"
-      ]
+      "type": "minecraft:stone_depth",
+      "offset": 3,
+      "surface_type": "floor",
+      "add_surface_depth": false,
+      "secondary_depth_range": 0
     },
     "then_run": {
       "type": "minecraft:condition",
       "if_true": {
-        "type": "minecraft:above_preliminary_surface"
+        "type": "minecraft:water",
+        "offset": -1,
+        "surface_depth_multiplier": 0,
+        "add_stone_depth": false
       },
       "then_run": {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:water",
-          "offset": -1,
+          "type": "minecraft:y_above",
+          "anchor": {
+            "absolute": 140
+          },
           "surface_depth_multiplier": 0,
           "add_stone_depth": false
         },
         "then_run": {
           "type": "minecraft:condition",
           "if_true": {
-            "type": "minecraft:stone_depth",
-            "offset": 3,
-            "surface_type": "floor",
-            "add_surface_depth": false,
-            "secondary_depth_range": 0
+            "type": "minecraft:above_preliminary_surface"
           },
           "then_run": {
             "type": "minecraft:condition",
             "if_true": {
-              "type": "minecraft:y_above",
-              "anchor": {
-                "absolute": 140
-              },
-              "surface_depth_multiplier": 0,
-              "add_stone_depth": false
+              "type": "minecraft:biome",
+              "biome_is": [
+                "minecraft:jagged_peaks",
+                "minecraft:frozen_peaks",
+                "minecraft:stony_peaks",
+                "minecraft:snowy_slopes",
+                "minecraft:grove",
+                "minecraft:meadow"
+              ]
             },
             "then_run": {
               "type": "minecraft:sequence",
@@ -55,22 +55,22 @@
                 {
                   "type": "minecraft:condition",
                   "if_true": {
-                    "type": "minecraft:y_above",
-                    "anchor": {
-                      "absolute": 185
-                    },
-                    "surface_depth_multiplier": 0,
-                    "add_stone_depth": false
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "taleks-better-landscape:peak",
+                      "mode": "surface_slope",
+                      "min": 2.5
+                    }
                   },
                   "then_run": {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:not",
-                      "invert": {
-                        "type": "taleks-better-landscape:peak",
-                        "mode": "surface_slope",
-                        "min": 2.5
-                      }
+                      "type": "minecraft:y_above",
+                      "anchor": {
+                        "absolute": 185
+                      },
+                      "surface_depth_multiplier": 0,
+                      "add_stone_depth": false
                     },
                     "then_run": {
                       "type": "minecraft:block",
@@ -83,20 +83,20 @@
                 {
                   "type": "minecraft:condition",
                   "if_true": {
-                    "type": "taleks-better-landscape:peak",
-                    "mode": "drop",
-                    "max": 22.0,
-                    "min_relief": 48.0
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "taleks-better-landscape:peak",
+                      "mode": "surface_slope",
+                      "min": 2.5
+                    }
                   },
                   "then_run": {
                     "type": "minecraft:condition",
                     "if_true": {
-                      "type": "minecraft:not",
-                      "invert": {
-                        "type": "taleks-better-landscape:peak",
-                        "mode": "surface_slope",
-                        "min": 2.5
-                      }
+                      "type": "taleks-better-landscape:peak",
+                      "mode": "drop",
+                      "max": 22.0,
+                      "min_relief": 48.0
                     },
                     "then_run": {
                       "type": "minecraft:block",
@@ -109,10 +109,12 @@
                 {
                   "type": "minecraft:condition",
                   "if_true": {
-                    "type": "taleks-better-landscape:peak",
-                    "mode": "drop",
-                    "max": 32.0,
-                    "min_relief": 48.0
+                    "type": "minecraft:not",
+                    "invert": {
+                      "type": "taleks-better-landscape:peak",
+                      "mode": "surface_slope",
+                      "min": 2.5
+                    }
                   },
                   "then_run": {
                     "type": "minecraft:condition",
@@ -125,12 +127,10 @@
                     "then_run": {
                       "type": "minecraft:condition",
                       "if_true": {
-                        "type": "minecraft:not",
-                        "invert": {
-                          "type": "taleks-better-landscape:peak",
-                          "mode": "surface_slope",
-                          "min": 2.5
-                        }
+                        "type": "taleks-better-landscape:peak",
+                        "mode": "drop",
+                        "max": 32.0,
+                        "min_relief": 48.0
                       },
                       "then_run": {
                         "type": "minecraft:block",
