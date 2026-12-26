@@ -3,7 +3,7 @@
 Run from the repo root: python docs/tools/gen_cliffs.py"""
 from gen_open_relief import ref, noise, mul, add, clamp, flat, lazy, smooth, neg, simplex, write
 
-ZONE_T, ZONE_GAIN = 0.68, 4.0   # higher T = rarer. 0.68: cliff ground on ~6% of the area before the land filters
+ZONE_T, ZONE_GAIN = 0.60, 4.0   # higher T = rarer. 0.60: cliff_mask>=0.5 on ~0.27% of land (tools/shares.py)
 LINE_WIDTH = 0.03               # noise range of the wall, ~5 blocks across (bigger = less vertical)
 HEIGHT, HEIGHT_VAR = 80.0, 20.0 # blocks: 60..100
 WALL_SLOPE = 2.0                # real blocks climbing this much per block are bare rock

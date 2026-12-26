@@ -19,8 +19,8 @@ def main():
                    "y_scale": 0.0, "shift_x": "minecraft:shift_x", "shift_y": 0.0, "shift_z": "minecraft:shift_z"}
     c, erosion = "minecraft:overworld/continents", "minecraft:overworld/erosion"
     # --- where: coast (fades out inland = fjord head), mountains, cold
-    coast = mul(ramp(c, -0.4, 0.15), add(1, neg(ramp(c, 0.2, 0.15))))
-    rugged = ramp(mul(-1, erosion), 0.35, 0.15)
+    coast = mul(ramp(c, -0.4, 0.15), add(1, neg(ramp(c, 0.3, 0.15))))
+    rugged = ramp(mul(-1, erosion), 0.27, 0.15)
     cold = ramp(mul(-1, temperature), 0.15, 0.1)
     not_windswept = add(1, neg(ref("windswept_mask")))
     write("worldgen/density_function", "fjord_env", flat(mul(coast, mul(rugged, mul(cold, not_windswept)))))

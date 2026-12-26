@@ -14,7 +14,7 @@
             "argument2": {
               "type": "minecraft:add",
               "argument1": "taleks-better-landscape:fantasy_zone",
-              "argument2": -0.42
+              "argument2": -0.32
             }
           },
           "min": 0,

@@ -14,7 +14,7 @@
             "argument2": {
               "type": "minecraft:add",
               "argument1": "taleks-better-landscape:forest_spire_zone",
-              "argument2": -0.55
+              "argument2": -0.45
             }
           },
           "min": 0,

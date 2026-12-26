@@ -26,8 +26,8 @@
 | Сколько гор | `density_function/mountain_mask.json`, `ramp` по эрозии (0.15 .. 0.6) | горы ~8% суши |
 | Резкость гребней | `mountain_shape.json`, `square` над `r01` (убрать = мягче) | `square` |
 | Луга, холмы, дно долин | `docs/tools/gen_open_relief.py`, словарь `P` (значения в блоках), затем запустить скрипт | волны лугов ±8, холмы 25, дно долин y=66 |
-| Как часто фэнтези | `fantasy_mask.json`, `ramp(..., 0.42, 0.58)` и порог `0.50` в `steep_rock_gradient.json` | ~3% суши |
-| Редкость лесных башен | `forest_spire_mask.json`, `ramp(..., 0.55, 0.70)` (выше числа = реже) и порог `0.62` в `steep_rock_gradient.json` | ~1.3% суши |
+| Как часто фэнтези | `fantasy_mask.json`, `ramp(..., 0.32, 0.48)` и порог `0.40` в `steep_rock_gradient.json` | ~4.4% суши (`tools/shares.py`) |
+| Редкость лесных башен | `forest_spire_mask.json`, `ramp(..., 0.45, 0.60)` (выше числа = реже) и порог `0.52` в `steep_rock_gradient.json` | ~0.8% суши (`tools/shares.py`) |
 | Высота лесных башен | `forest_spire_delta.json` в `select`: `0.11` и `0.20` (14 и 26 блоков) | до 26 блоков |
 | Количество башен в зоне | `forest_spire_delta.json`, диапазон `[0.1, 0.5]` / `[0.5, 1]` и радиус `0.26` | ~6–10 на зону |
 | Какие биомы горные | `biome_injector/*.json` и список `MOUNTAIN_BIOMES` в `steep_rock_gradient.json` | 8 ванильных |
