@@ -9,15 +9,23 @@ public final class ArchMath {
 	/** tube radius at the crown and at the feet */
 	private static final double TOP = 1.4, FOOT = 2.6;
 	private static final int STEPS = 64;
+	/** the centre line, computed once: the trigonometry per block was most of the cost of an arch */
+	private static final double[] COS = new double[STEPS + 1], SIN = new double[STEPS + 1];
+
+	static {
+		for (int i = 0; i <= STEPS; i++) {
+			COS[i] = Math.cos(Math.PI * i / STEPS);
+			SIN[i] = Math.sin(Math.PI * i / STEPS);
+		}
+	}
 
 	/** @param a half distance between the legs, @param b height of the centre line, @param phase wobble so no two look alike */
 	public static boolean filled(int u, int v, int w, double a, double b, double phase) {
 		double wobble = 0.3 * Math.sin(u * 0.9 + phase) * Math.sin(v * 0.7 + w * 1.3 + phase);
 		for (int i = 0; i <= STEPS; i++) {
-			double t = Math.PI * i / STEPS;
-			double s = Math.sin(t);
+			double s = SIN[i];
 			double r = FOOT + (TOP - FOOT) * s + wobble; // thick feet thinning smoothly to the crown
-			double du = u - a * Math.cos(t);
+			double du = u - a * COS[i];
 			double dv = v - b * s;
 			if (du * du + dv * dv + w * w <= r * r) return true;
 		}

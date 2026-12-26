@@ -10,7 +10,7 @@ import net.minecraft.world.gen.feature.DefaultFeatureConfig;
 import net.minecraft.world.gen.feature.Feature;
 import net.minecraft.world.gen.feature.util.FeatureContext;
 
-/** Small stone arch (passage ~10) on fairly level dry ground. Limited to fantasy zones by its placed feature. */
+/** Small stone arch (passage ~10) on fairly level dry ground. Placed in fantasy zones (arch) and rarely on plains and hills (arch_rare). */
 public class ArchFeature extends Feature<DefaultFeatureConfig> {
 	public ArchFeature() {
 		super(DefaultFeatureConfig.CODEC);
