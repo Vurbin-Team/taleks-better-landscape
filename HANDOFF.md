@@ -1,25 +1,44 @@
-# HANDOFF: где остановились (обновлено 2026-12-25)
+# HANDOFF: где остановились (обновлено 2026-12-26)
 
 ## Первое сообщение для нового чата
 Прикрепить этот файл и последний `taleks-better-landscape-1.21.1.zip`, написать:
-> Прочитай HANDOFF.md и продолжай. Отвечай по-русски, коротко. Решения по дизайну спрашивай кнопками. Ванильные деревья не трогай.
-> В каждом ответе давай обновлённый HANDOFF.md.
+> Прочитай HANDOFF.md и продолжай. Отвечай по-русски, коротко. Решения по дизайну спрашивай кнопками. Ванильные деревья не трогай. В каждом ответе давай обновлённый HANDOFF.md.
+> /ponytail /caveman
 
-## Сейчас ждём от владельца
-1. Собрать последний архив и запустить мир с C2ME. В логе должно быть `Disabling config vanillaWorldGenOptimizations.useDensityFunctionCompiler`.
-2. Снять профиль: `/spark profiler start --thread * --interval 10 --timeout 60`, лететь в новые чанки, прислать `.sparkprofile` в zip.
-3. Проверить в новых чанках: горные ручьи, песчаные полки у океана, камень на склонах, скалистые бухты (нет ли ступеньки с одной стороны).
-4. Найти в `latest.log` строку `far chunk` (запись фичи за пределы разрешённой области). Если есть, прислать.
+## Следующий шаг
+1. Владелец проверяет в новом мире обрывы и снег (последнее изменение, с Minecraft не компилировалось).
+2. Потом этап 5 дальше: U-долины или плато с крутыми краями (владелец ещё не выбрал, спросить кнопками).
+3. Далее по плану: фьорды (редко, стены 40-60), фэнтези (шпили, cherry grove, тепуи, арки), баланс. Порт на новые версии в самом конце.
 
-## Состояние
-- Проверено владельцем в игре: камень на склонах (до оптимизации), подстилка леса, пруды и болотистые луга.
-- Не проверено в игре: зоны типов леса, большие озёра, реки с меандрами, noodle-пещеры, горные ручьи (собирались, мир упал из-за C2ME).
-- Не компилировалось: оптимизация (проход 1, `docs/WORLDGEN_OPTIMIZATION_REPORT_RU.md`).
-- Исправлено 25.12, не компилировалось с Minecraft: скалистые бухты писали за область 3x3 чанка. `CoveBoundsCheck` проходит.
-- Дальше по плану: после проверки ручьёв этап 4 гайдлайна (горы). Порт на новые версии в самом конце.
+## Что проверено владельцем в игре
+- Камень на склонах (первая версия), подстилка леса, пруды, болотистые луга.
+- Оптимизации собираются и работают (mixin видны в профиле).
+- Горы: высоты достаточно, НЕ менять.
+
+## Не проверено (или явно не подтверждено)
+- Обрывы 60-100 (редко) и снег на вершинах: `docs/tools/gen_cliffs.py`. Если обрывов не найти: уменьшить ZONE_T (0.68). Расчёт: 60+ блоков на ~1% суши или меньше.
+- Камень на холмах только при крутизне 1:1 и круче по реальным блокам (`peak` mode `surface_slope`, FLAT_BELOW=1.0 в `gen_hill_slope_rock.py`). Если слишком зелено: вернуть камень на ступени шириной 2.
+- Мох в лесах уменьшен в 2.5 раза.
+- Горные ручьи (владелец пошёл дальше, не одобрял), песчаные полки, бухты (исправлен выход за 3x3, `CoveBoundsCheck`), зоны типов леса, озёра, реки с меандрами, noodle-пещеры.
+- В `latest.log` искать `far chunk`.
+
+## Скорость генерации (spark, доли CPU воркеров C2ME, не абсолютная скорость)
+- Исходно: hash/equals density functions 30.5%, оценка высоты 15-32%, проверка камней 6.5%.
+- Сделано: `DensityHashMixin` (кэш hashCode), `SharedSurfaceHeightMixin` (высоты общие на мир), `FlatGroundPlacement` (камни по heightmap).
+- Последний замер (6MBjGbdMOV): hash/equals 13.7%, оценка высоты 8.9%, долгий тик 445 мс.
+- Осталось: FNL noise (~17%, менять = менять мир), equals ~7%. Владельцу достаточно.
+- `AI_AGENT_WORLDGEN_OPTIMIZATION_PROMPT.md` выполнен не весь.
+- ПК владельца: RAM почти вся занята (14.8/15.9 ГБ), heap 4 ГБ.
+
+## Рабочие заметки
+- Minecraft-код здесь не компилируется (нет Fabric maven). Чистая Java проверяется: `java -m jdk.compiler/com.sun.tools.javac.Main -d /tmp/o src/main/java/taleksbetterlandscape/{CoveMath,CoveShape,PeakMath,HeightCache,ShelfMath,PondMath,BrookPlan}.java src/test/java/taleksbetterlandscape/*.java`, затем запустить каждый `*Check`.
+- Профиль `.sparkprofile`: protobuf, схемы `lucko/spark/spark-common/src/main/proto`; в dev-запуске имена классов уже Yarn.
+- Исходники Lithostitched для 1.21.1: ветка `21.1`. Surface rules: меньший priority применяется первым и побеждает.
+- Шум для расчётов: pip `pyfastnoiselite` (тот же FastNoiseLite, seed другой).
+- Claude Doc с гайдлайном из чата не открывается.
 
 ---
-Ниже полные технические заметки (`.agent-notes.md`). Где они расходятся с разделом выше, верен раздел выше.
+Ниже старые технические заметки. Где расходятся с разделом выше, верен раздел выше.
 
 # .agent-notes.md — Talek's Better Landscape (hand-off for a new chat)
 
@@ -93,36 +112,3 @@ Open guideline questions: lake rarity; how new meadows/hills meet `cherry_grove`
   Workaround: `custom.c2me:incompatibleConfig` in fabric.mod.json disables only C2ME's density function compiler. Not confirmed in game. Offending function not identified
   (the trace passes through lithostitched:mix, the failure itself is in a cache node). Keeping DFC would need bisection in game.
 - 2026-12-25 optimisation pass 1 (docs/WORLDGEN_OPTIMIZATION_REPORT_RU.md): HeightCache per-world tables, ShoreShelf early exit, small allocations. Not compiled against Minecraft, no profile. OptimizationCheck passes. Next: spark worker profile.
-- 2026-12-25 cove bounds fix: `CoveMath.WRITE_MIN`=16; plan() skips window columns below it and fades the lift towards it. Before: 44% of synthetic coves
-  planned TERRAIN blend columns up to 5 blocks outside the 3x3 write area (never sand). Check: `CoveBoundsCheck`. Pond and brook bounds reviewed by reading: inside.
-- Статус AI_AGENT_WORLDGEN_OPTIMIZATION_PROMPT.md: выполнен НЕ весь. Нет: замеров, сборки и тестов в игре, Pond/Brook, глубокой проверки RockyCove, анализа density functions и surface rules,
-  проверки Lithostitched 1.8.0 / mixin, причины C2ME DFC. Дальше: по профилю владельца.
-
-## Профиль 25.12 (ZsxSeh4sYI.sparkprofile, 60 с, 5 c2me-worker заняты ~100%, DFC выключен). Доли CPU воркеров, пересекаются
-- hashCode/equals density functions 30.5% (ChunkNoiseSampler.getActualDensityFunction -> HashMap). Кандидат №1: кэшировать hashCode (mixin).
-- estimateSurfaceHeight в аквиферах 14% (ваниль). ParameterMap.matches (биом-инжекторы Lithostitched) 9.7%.
-- lithostitched grid + height_filter 6.5%: stylized_rock, windswept_boulder, windswept_boulder_dense. Кандидат №2: проверка по готовой heightmap.
-- Весь Java-код мода 1.6% (PeakCondition 1.5%). Fast noise 7.8%.
-- Этапы: biomes 48%, noise 22%, surface 9.5%, features 8.6%, carvers 5.7%, structures 2.9%.
-- ПК: RAM 14.3/15.9 ГБ, heap max 4 ГБ, msptMax 2162 мс, TPS 17.9. Ванильного профиля для сравнения нет.
-
-## Оптимизация 2 (по профилю, 25.12): собралась, в игре работает (владелец, 26.12)
-- `mixin/DensityHashMixin`: кэш hashCode в 16 record-классах density functions (ваниль + Lithostitched). Ожидаемая цель: 30% CPU воркеров (без equals меньше). Если мир/игра падает на mixin, прислать лог.
-- `FlatGroundPlacement` (`taleks-better-landscape:flat_ground`) вместо lithostitched grid+height_filter в трёх placed_feature камней: читает heightmap WORLD_SURFACE_WG. Проверить, что камни на месте.
-- Дальше: новый spark-профиль в тех же условиях (60 с), сравнить.
-
-### Профиль 26.12 (GfGLZu3s1q), сравнение с ZsxSeh4sYI. Доли CPU воркеров, местность могла отличаться
-- hash/equals 30.5 -> 11.8% (hash 24 -> 5.8, equals 6.5 -> 6.0). Проверка камней 6.5 -> 0. ParameterMap.matches 9.7 -> 1.1 (причина неизвестна, не наша правка).
-- estimateSurfaceHeight 15 -> 32%: аквиферы ~28% (ваниль/C2ME), PeakCondition 4.1%. FNL noise ~17% self.
-- Чанков загружено 458-496 против 283-290. Скорость напрямую не измерена.
-
-## Оптимизация 3 (26.12), НЕ компилировалась и не проверялась в игре
-- `mixin/SharedSurfaceHeightMixin`: estimateSurfaceHeight теперь общий для всех чанков (HeightCache), кроме blending у старых чанков. Цель: часть из 32% CPU. Рельеф должен быть тем же.
-- Проверить: сборка, тот же сид даёт тот же мир (вода в пещерах, камень на склонах), новый профиль.
-- Не трогали: FNL noise (~17%, меняет мир), equals (6%).
-
-## 26.12, после профиля 6MBjGbdMOV и скриншота
-- Оптимизация 3 собралась и работает: estimateSurfaceHeight 32 -> 8.9% (аквиферы 28 -> 3.3), msptMax 445 мс. Доли, не скорость.
-- Исправление камней на полках (НЕ компилировалось): новый режим peak `surface_slope` (реальные блоки чанка, окно 4), обёртка вокруг `hill_terraces` и `hill_slope_rock`, порог FLAT_BELOW 0.5 в `gen_hill_slope_rock.py` (больше = меньше камня). Добавлен access widener на `chunk`.
-- Проверить тот же сид: полки без камня, крутые склоны с камнем, нет полос по границам чанков. Горы (mountain_blocks, rocky_peaks) не менялись.
-- 26.12, по второму скриншоту: порог ужесточён (НЕ компилировалось): камень на холмах только при перепаде 1:1 и круче по реальным блокам (`PeakMath.surfaceSlope`, соседи в 1 блоке), ступени шириной 2+ и края полок без камня. FLAT_BELOW = 1.0.

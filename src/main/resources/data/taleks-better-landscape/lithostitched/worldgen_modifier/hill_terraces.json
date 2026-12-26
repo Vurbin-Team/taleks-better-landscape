@@ -311,17 +311,111 @@
                                       "max_threshold": 100000000.0
                                     },
                                     "then_run": {
-                                      "type": "minecraft:block",
-                                      "result_state": {
-                                        "Name": "minecraft:mossy_cobblestone"
-                                      }
+                                      "type": "minecraft:sequence",
+                                      "sequence": [
+                                        {
+                                          "type": "minecraft:condition",
+                                          "if_true": {
+                                            "type": "minecraft:biome",
+                                            "biome_is": [
+                                              "minecraft:forest",
+                                              "minecraft:flower_forest",
+                                              "minecraft:birch_forest",
+                                              "minecraft:old_growth_birch_forest",
+                                              "minecraft:dark_forest",
+                                              "minecraft:taiga",
+                                              "minecraft:old_growth_pine_taiga",
+                                              "minecraft:old_growth_spruce_taiga"
+                                            ]
+                                          },
+                                          "then_run": {
+                                            "type": "minecraft:sequence",
+                                            "sequence": [
+                                              {
+                                                "type": "minecraft:condition",
+                                                "if_true": {
+                                                  "type": "minecraft:noise_threshold",
+                                                  "noise": "taleks-better-landscape:hill_slope_dither",
+                                                  "min_threshold": 0.089,
+                                                  "max_threshold": 10.0
+                                                },
+                                                "then_run": {
+                                                  "type": "minecraft:block",
+                                                  "result_state": {
+                                                    "Name": "minecraft:mossy_cobblestone"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "type": "minecraft:block",
+                                                "result_state": {
+                                                  "Name": "minecraft:tuff"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "type": "minecraft:block",
+                                          "result_state": {
+                                            "Name": "minecraft:mossy_cobblestone"
+                                          }
+                                        }
+                                      ]
                                     }
                                   },
                                   {
-                                    "type": "minecraft:block",
-                                    "result_state": {
-                                      "Name": "minecraft:moss_block"
-                                    }
+                                    "type": "minecraft:sequence",
+                                    "sequence": [
+                                      {
+                                        "type": "minecraft:condition",
+                                        "if_true": {
+                                          "type": "minecraft:biome",
+                                          "biome_is": [
+                                            "minecraft:forest",
+                                            "minecraft:flower_forest",
+                                            "minecraft:birch_forest",
+                                            "minecraft:old_growth_birch_forest",
+                                            "minecraft:dark_forest",
+                                            "minecraft:taiga",
+                                            "minecraft:old_growth_pine_taiga",
+                                            "minecraft:old_growth_spruce_taiga"
+                                          ]
+                                        },
+                                        "then_run": {
+                                          "type": "minecraft:sequence",
+                                          "sequence": [
+                                            {
+                                              "type": "minecraft:condition",
+                                              "if_true": {
+                                                "type": "minecraft:noise_threshold",
+                                                "noise": "taleks-better-landscape:hill_slope_dither",
+                                                "min_threshold": 0.089,
+                                                "max_threshold": 10.0
+                                              },
+                                              "then_run": {
+                                                "type": "minecraft:block",
+                                                "result_state": {
+                                                  "Name": "minecraft:moss_block"
+                                                }
+                                              }
+                                            },
+                                            {
+                                              "type": "minecraft:block",
+                                              "result_state": {
+                                                "Name": "minecraft:tuff"
+                                              }
+                                            }
+                                          ]
+                                        }
+                                      },
+                                      {
+                                        "type": "minecraft:block",
+                                        "result_state": {
+                                          "Name": "minecraft:moss_block"
+                                        }
+                                      }
+                                    ]
                                   }
                                 ]
                               }
@@ -578,17 +672,111 @@
                                         "max_threshold": 100000000.0
                                       },
                                       "then_run": {
-                                        "type": "minecraft:block",
-                                        "result_state": {
-                                          "Name": "minecraft:mossy_cobblestone"
-                                        }
+                                        "type": "minecraft:sequence",
+                                        "sequence": [
+                                          {
+                                            "type": "minecraft:condition",
+                                            "if_true": {
+                                              "type": "minecraft:biome",
+                                              "biome_is": [
+                                                "minecraft:forest",
+                                                "minecraft:flower_forest",
+                                                "minecraft:birch_forest",
+                                                "minecraft:old_growth_birch_forest",
+                                                "minecraft:dark_forest",
+                                                "minecraft:taiga",
+                                                "minecraft:old_growth_pine_taiga",
+                                                "minecraft:old_growth_spruce_taiga"
+                                              ]
+                                            },
+                                            "then_run": {
+                                              "type": "minecraft:sequence",
+                                              "sequence": [
+                                                {
+                                                  "type": "minecraft:condition",
+                                                  "if_true": {
+                                                    "type": "minecraft:noise_threshold",
+                                                    "noise": "taleks-better-landscape:hill_slope_dither",
+                                                    "min_threshold": 0.089,
+                                                    "max_threshold": 10.0
+                                                  },
+                                                  "then_run": {
+                                                    "type": "minecraft:block",
+                                                    "result_state": {
+                                                      "Name": "minecraft:mossy_cobblestone"
+                                                    }
+                                                  }
+                                                },
+                                                {
+                                                  "type": "minecraft:block",
+                                                  "result_state": {
+                                                    "Name": "minecraft:tuff"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                          },
+                                          {
+                                            "type": "minecraft:block",
+                                            "result_state": {
+                                              "Name": "minecraft:mossy_cobblestone"
+                                            }
+                                          }
+                                        ]
                                       }
                                     },
                                     {
-                                      "type": "minecraft:block",
-                                      "result_state": {
-                                        "Name": "minecraft:moss_block"
-                                      }
+                                      "type": "minecraft:sequence",
+                                      "sequence": [
+                                        {
+                                          "type": "minecraft:condition",
+                                          "if_true": {
+                                            "type": "minecraft:biome",
+                                            "biome_is": [
+                                              "minecraft:forest",
+                                              "minecraft:flower_forest",
+                                              "minecraft:birch_forest",
+                                              "minecraft:old_growth_birch_forest",
+                                              "minecraft:dark_forest",
+                                              "minecraft:taiga",
+                                              "minecraft:old_growth_pine_taiga",
+                                              "minecraft:old_growth_spruce_taiga"
+                                            ]
+                                          },
+                                          "then_run": {
+                                            "type": "minecraft:sequence",
+                                            "sequence": [
+                                              {
+                                                "type": "minecraft:condition",
+                                                "if_true": {
+                                                  "type": "minecraft:noise_threshold",
+                                                  "noise": "taleks-better-landscape:hill_slope_dither",
+                                                  "min_threshold": 0.089,
+                                                  "max_threshold": 10.0
+                                                },
+                                                "then_run": {
+                                                  "type": "minecraft:block",
+                                                  "result_state": {
+                                                    "Name": "minecraft:moss_block"
+                                                  }
+                                                }
+                                              },
+                                              {
+                                                "type": "minecraft:block",
+                                                "result_state": {
+                                                  "Name": "minecraft:tuff"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        },
+                                        {
+                                          "type": "minecraft:block",
+                                          "result_state": {
+                                            "Name": "minecraft:moss_block"
+                                          }
+                                        }
+                                      ]
                                     }
                                   ]
                                 }
