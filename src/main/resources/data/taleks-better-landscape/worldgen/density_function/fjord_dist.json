@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": 243.90243902439022,
+    "argument2": {
+      "type": "minecraft:abs",
+      "argument": "minecraft:overworld/ridges"
+    }
+  }
+}

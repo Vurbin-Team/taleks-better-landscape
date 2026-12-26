@@ -1,0 +1,64 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:range_choice",
+    "input": "taleks-better-landscape:fjord_env",
+    "min_inclusive": 0.001,
+    "max_exclusive": 2.0,
+    "when_in_range": {
+      "type": "minecraft:mul",
+      "argument1": "taleks-better-landscape:fjord_env",
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 1,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -1,
+          "argument2": {
+            "type": "minecraft:mul",
+            "argument1": {
+              "type": "minecraft:square",
+              "argument": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "argument1": 0.03333333333333333,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": "taleks-better-landscape:fjord_dist",
+                    "argument2": -45
+                  }
+                },
+                "min": 0,
+                "max": 1
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": 3,
+              "argument2": {
+                "type": "minecraft:mul",
+                "argument1": -2,
+                "argument2": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "argument1": 0.03333333333333333,
+                    "argument2": {
+                      "type": "minecraft:add",
+                      "argument1": "taleks-better-landscape:fjord_dist",
+                      "argument2": -45
+                    }
+                  },
+                  "min": 0,
+                  "max": 1
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "when_out_of_range": 0
+  }
+}

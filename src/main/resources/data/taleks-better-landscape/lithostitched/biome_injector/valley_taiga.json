@@ -1,0 +1,14 @@
+{
+  "type": "lithostitched:force_placement",
+  "dimension": "minecraft:overworld",
+  "priority": 800,
+  "biome": "minecraft:taiga",
+  "parameters": {
+    "taleks-better-landscape:valley_mask": {
+      "min_inclusive": 0.9
+    },
+    "depth": {
+      "max_inclusive": 0.18
+    }
+  }
+}

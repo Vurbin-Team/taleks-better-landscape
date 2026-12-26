@@ -53,7 +53,7 @@ def main():
     # --- bare rock on very steep lowland walls (after snow, before the hill gradient)
     surface("cliff_rock", 915, cond(biomes("plains sunflower_plains forest flower_forest birch_forest "
         "old_growth_birch_forest dark_forest taiga old_growth_pine_taiga old_growth_spruce_taiga meadow savanna "
-        "snowy_plains snowy_taiga"),
+        "snowy_plains snowy_taiga grove snowy_slopes snowy_beach river frozen_river"),
         top_blocks(cond(peak(mode="surface_slope", min=WALL_SLOPE),
                         seq(cond(nt("peak_rock_tone", 0.3), block("andesite")), block("stone"))))))
 

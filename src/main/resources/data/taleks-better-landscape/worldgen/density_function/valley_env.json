@@ -1,0 +1,108 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:mul",
+    "argument1": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:square",
+        "argument": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:mul",
+            "argument1": 8,
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:clamp",
+                "input": {
+                  "type": "minecraft:mul",
+                  "argument1": 2.2222,
+                  "argument2": {
+                    "type": "minecraft:add",
+                    "argument1": {
+                      "type": "minecraft:mul",
+                      "argument1": -1,
+                      "argument2": "minecraft:overworld/erosion"
+                    },
+                    "argument2": -0.15
+                  }
+                },
+                "min": 0,
+                "max": 1
+              },
+              "argument2": -0.03
+            }
+          },
+          "min": 0,
+          "max": 1
+        }
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 3,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -2,
+          "argument2": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "argument1": 8,
+              "argument2": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:clamp",
+                  "input": {
+                    "type": "minecraft:mul",
+                    "argument1": 2.2222,
+                    "argument2": {
+                      "type": "minecraft:add",
+                      "argument1": {
+                        "type": "minecraft:mul",
+                        "argument1": -1,
+                        "argument2": "minecraft:overworld/erosion"
+                      },
+                      "argument2": -0.15
+                    }
+                  },
+                  "min": 0,
+                  "max": 1
+                },
+                "argument2": -0.03
+              }
+            },
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    },
+    "argument2": {
+      "type": "minecraft:mul",
+      "argument1": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:mul",
+          "argument1": 8,
+          "argument2": {
+            "type": "minecraft:add",
+            "argument1": "minecraft:overworld/continents",
+            "argument2": -0.03
+          }
+        },
+        "min": 0,
+        "max": 1
+      },
+      "argument2": {
+        "type": "minecraft:add",
+        "argument1": 1,
+        "argument2": {
+          "type": "minecraft:mul",
+          "argument1": -1,
+          "argument2": "taleks-better-landscape:windswept_mask"
+        }
+      }
+    }
+  }
+}
