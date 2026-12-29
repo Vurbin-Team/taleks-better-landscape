@@ -1,0 +1,20 @@
+{
+  "type": "lithostitched:force_placement",
+  "dimension": "minecraft:overworld",
+  "priority": 101,
+  "biome": "taleks-better-landscape:tepui",
+  "parameters": {
+    "depth": {
+      "max_inclusive": -0.1
+    },
+    "minecraft:y": {
+      "min_inclusive": 256
+    },
+    "taleks-better-landscape:fantasy_mask": {
+      "min_inclusive": 0.5
+    },
+    "taleks-better-landscape:fantasy_kind": {
+      "min_inclusive": 0.1
+    }
+  }
+}

@@ -1,18 +1,18 @@
 package taleksbetterlandscape;
 
-import net.minecraft.core.BlockPos;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.Holder;
+import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.Biomes;
-import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 
 /**
  * Rocky cove: a bay is bitten into the coast and opens towards the sea. The bay floor and the beach are one flat
@@ -33,6 +33,8 @@ public class RockyCoveFeature extends Feature<NoneFeatureConfiguration> {
 	private static final int CLEAR_ABOVE = 28; // how far above the surface plants / trees are wiped
 	private static final int MAX_Y = 300;
 	private static final boolean DEBUG = Boolean.getBoolean("taleks.coveDebug");
+
+	private static final int[][] N4 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
 	public RockyCoveFeature() {
 		super(NoneFeatureConfiguration.CODEC);
@@ -164,8 +166,7 @@ public class RockyCoveFeature extends Feature<NoneFeatureConfiguration> {
 
 	private static int lowestNeighbour(CoveMath.Plan plan, int[][] top, boolean[][] known, int i, int j, int self) {
 		int low = self;
-		int[][] n4 = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
-		for (int[] d : n4) {
+		for (int[] d : N4) {
 			int a = i + d[0];
 			int b = j + d[1];
 			if (a < 0 || b < 0 || a >= W || b >= W || !known[a][b]) continue;
@@ -181,7 +182,7 @@ public class RockyCoveFeature extends Feature<NoneFeatureConfiguration> {
 	}
 
 	/**
-	 * Biome lookup that works outside the generation region: WorldGenRegion.getBiome throws
+	 * Biome lookup that works outside the generation region: ChunkRegion.getBiome throws
 	 * "Requested chunk unavailable" for chunks it does not hold, the uncached lookup asks the biome source directly.
 	 */
 	private static Holder<Biome> biomeAt(WorldGenLevel level, int x, int z) {

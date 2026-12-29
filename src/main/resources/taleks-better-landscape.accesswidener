@@ -1,6 +1,10 @@
 accessWidener v1 official
 
-# Surface rule conditions (same entries Lithostitched uses): PeakCondition extends LazyXZCondition
+# Surface rule condition (PeakCondition extends LazyXZCondition)
 accessible class net/minecraft/world/level/levelgen/SurfaceRules$Context
 accessible class net/minecraft/world/level/levelgen/SurfaceRules$Condition
+accessible class net/minecraft/world/level/levelgen/SurfaceRules$LazyCondition
 accessible class net/minecraft/world/level/levelgen/SurfaceRules$LazyXZCondition
+
+# the context's fields come from Lithostitched's ContextAccessor; the height estimate is read from the noise chunk
+accessible method net/minecraft/world/level/levelgen/NoiseChunk preliminarySurfaceLevel (II)I

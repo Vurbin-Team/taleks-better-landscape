@@ -7,34 +7,34 @@
   "surface_rule": {
     "type": "minecraft:condition",
     "if_true": {
-      "type": "minecraft:biome",
-      "biome_is": [
-        "minecraft:jagged_peaks",
-        "minecraft:stony_peaks",
-        "minecraft:frozen_peaks"
-      ]
+      "type": "minecraft:stone_depth",
+      "offset": 3,
+      "surface_type": "floor",
+      "add_surface_depth": false,
+      "secondary_depth_range": 0
     },
     "then_run": {
       "type": "minecraft:condition",
       "if_true": {
-        "type": "minecraft:above_preliminary_surface"
+        "type": "minecraft:water",
+        "offset": -1,
+        "surface_depth_multiplier": 0,
+        "add_stone_depth": false
       },
       "then_run": {
         "type": "minecraft:condition",
         "if_true": {
-          "type": "minecraft:water",
-          "offset": -1,
-          "surface_depth_multiplier": 0,
-          "add_stone_depth": false
+          "type": "minecraft:above_preliminary_surface"
         },
         "then_run": {
           "type": "minecraft:condition",
           "if_true": {
-            "type": "minecraft:stone_depth",
-            "offset": 3,
-            "surface_type": "floor",
-            "add_surface_depth": false,
-            "secondary_depth_range": 0
+            "type": "minecraft:biome",
+            "biome_is": [
+              "minecraft:jagged_peaks",
+              "minecraft:stony_peaks",
+              "minecraft:frozen_peaks"
+            ]
           },
           "then_run": {
             "type": "minecraft:condition",
@@ -105,18 +105,18 @@
                         {
                           "type": "minecraft:condition",
                           "if_true": {
-                            "type": "taleks-better-landscape:peak",
-                            "mode": "fraction",
-                            "min": 0.6,
-                            "min_relief": 48.0
+                            "type": "minecraft:noise_threshold",
+                            "noise": "taleks-better-landscape:forest_floor_dither",
+                            "min_threshold": 0.0,
+                            "max_threshold": 10.0
                           },
                           "then_run": {
                             "type": "minecraft:condition",
                             "if_true": {
-                              "type": "minecraft:noise_threshold",
-                              "noise": "taleks-better-landscape:forest_floor_dither",
-                              "min_threshold": 0.0,
-                              "max_threshold": 10.0
+                              "type": "taleks-better-landscape:peak",
+                              "mode": "fraction",
+                              "min": 0.6,
+                              "min_relief": 48.0
                             },
                             "then_run": {
                               "type": "minecraft:sequence",
@@ -199,18 +199,18 @@
                         {
                           "type": "minecraft:condition",
                           "if_true": {
-                            "type": "taleks-better-landscape:peak",
-                            "mode": "fraction",
-                            "min": 0.35000000000000003,
-                            "min_relief": 48.0
+                            "type": "minecraft:noise_threshold",
+                            "noise": "taleks-better-landscape:forest_floor_dither",
+                            "min_threshold": 0.0,
+                            "max_threshold": 10.0
                           },
                           "then_run": {
                             "type": "minecraft:condition",
                             "if_true": {
-                              "type": "minecraft:noise_threshold",
-                              "noise": "taleks-better-landscape:forest_floor_dither",
-                              "min_threshold": 0.0,
-                              "max_threshold": 10.0
+                              "type": "taleks-better-landscape:peak",
+                              "mode": "fraction",
+                              "min": 0.35000000000000003,
+                              "min_relief": 48.0
                             },
                             "then_run": {
                               "type": "minecraft:sequence",
@@ -357,18 +357,18 @@
                           {
                             "type": "minecraft:condition",
                             "if_true": {
-                              "type": "taleks-better-landscape:peak",
-                              "mode": "fraction",
-                              "min": 0.6,
-                              "min_relief": 48.0
+                              "type": "minecraft:noise_threshold",
+                              "noise": "taleks-better-landscape:forest_floor_dither",
+                              "min_threshold": 0.0,
+                              "max_threshold": 10.0
                             },
                             "then_run": {
                               "type": "minecraft:condition",
                               "if_true": {
-                                "type": "minecraft:noise_threshold",
-                                "noise": "taleks-better-landscape:forest_floor_dither",
-                                "min_threshold": 0.0,
-                                "max_threshold": 10.0
+                                "type": "taleks-better-landscape:peak",
+                                "mode": "fraction",
+                                "min": 0.6,
+                                "min_relief": 48.0
                               },
                               "then_run": {
                                 "type": "minecraft:sequence",
@@ -451,18 +451,18 @@
                           {
                             "type": "minecraft:condition",
                             "if_true": {
-                              "type": "taleks-better-landscape:peak",
-                              "mode": "fraction",
-                              "min": 0.35000000000000003,
-                              "min_relief": 48.0
+                              "type": "minecraft:noise_threshold",
+                              "noise": "taleks-better-landscape:forest_floor_dither",
+                              "min_threshold": 0.0,
+                              "max_threshold": 10.0
                             },
                             "then_run": {
                               "type": "minecraft:condition",
                               "if_true": {
-                                "type": "minecraft:noise_threshold",
-                                "noise": "taleks-better-landscape:forest_floor_dither",
-                                "min_threshold": 0.0,
-                                "max_threshold": 10.0
+                                "type": "taleks-better-landscape:peak",
+                                "mode": "fraction",
+                                "min": 0.35000000000000003,
+                                "min_relief": 48.0
                               },
                               "then_run": {
                                 "type": "minecraft:sequence",
