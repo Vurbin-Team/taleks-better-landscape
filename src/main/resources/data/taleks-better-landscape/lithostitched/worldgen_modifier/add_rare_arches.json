@@ -1,0 +1,12 @@
+{
+  "type": "lithostitched:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow",
+    "minecraft:windswept_hills",
+    "minecraft:windswept_gravelly_hills"
+  ],
+  "features": "taleks-better-landscape:arch_rare",
+  "step": "local_modifications"
+}

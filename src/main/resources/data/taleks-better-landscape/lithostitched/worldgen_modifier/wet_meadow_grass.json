@@ -1,0 +1,10 @@
+{
+  "type": "lithostitched:add_features",
+  "biomes": [
+    "minecraft:plains",
+    "minecraft:sunflower_plains",
+    "minecraft:meadow"
+  ],
+  "features": "taleks-better-landscape:wet_tall_grass",
+  "step": "vegetal_decoration"
+}

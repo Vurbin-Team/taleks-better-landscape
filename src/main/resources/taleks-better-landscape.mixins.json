@@ -3,7 +3,9 @@
 	"package": "taleksbetterlandscape.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"ParameterMapMixin"
+		"DensityHashMixin",
+		"ParameterMapMixin",
+		"SharedSurfaceHeightMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

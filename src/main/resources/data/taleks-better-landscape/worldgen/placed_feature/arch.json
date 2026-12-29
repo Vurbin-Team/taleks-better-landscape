@@ -1,0 +1,24 @@
+{
+  "feature": "taleks-better-landscape:arch",
+  "placement": [
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 16
+    },
+    {
+      "type": "minecraft:in_square"
+    },
+    {
+      "type": "minecraft:heightmap",
+      "heightmap": "OCEAN_FLOOR_WG"
+    },
+    {
+      "type": "lithostitched:condition",
+      "condition": {
+        "type": "lithostitched:sample_density",
+        "density_function": "taleks-better-landscape:fantasy_mask",
+        "min_inclusive": 0.5
+      }
+    }
+  ]
+}

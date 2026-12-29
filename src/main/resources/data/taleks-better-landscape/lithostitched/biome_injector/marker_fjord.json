@@ -1,0 +1,17 @@
+{
+  "type": "lithostitched:force_placement",
+  "dimension": "minecraft:overworld",
+  "priority": 104,
+  "biome": "taleks-better-landscape:fjord",
+  "parameters": {
+    "depth": {
+      "max_inclusive": -0.1
+    },
+    "minecraft:y": {
+      "min_inclusive": 256
+    },
+    "taleks-better-landscape:fjord_mask": {
+      "min_inclusive": 0.5
+    }
+  }
+}
