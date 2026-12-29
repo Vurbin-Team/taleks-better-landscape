@@ -12,6 +12,8 @@ final class CoveMath {
 	static final int W = 64;
 	/** Top of the flat cove sand: one block below sea level, flush with the water surface. */
 	static final int BEACH_Y = SEA - 1;
+	/** The window starts two chunks before the origin chunk, but a feature may only write one chunk around it. */
+	static final int WRITE_MIN = 16;
 
 	/** Column kinds of a {@link Plan}. */
 	static final byte NONE = 0;
@@ -359,9 +361,9 @@ final class CoveMath {
 		double ax = site.ax;
 		double az = site.az;
 		double reach = shape.bound(site.k) + BEACH_W + CLIFF_W + BLEND_W + MARGIN;
-		int i0 = Math.max(0, (int) Math.floor(cx - reach));
+		int i0 = Math.max(WRITE_MIN, (int) Math.floor(cx - reach));
 		int i1 = Math.min(W - 1, (int) Math.ceil(cx + reach));
-		int j0 = Math.max(0, (int) Math.floor(cz - reach));
+		int j0 = Math.max(WRITE_MIN, (int) Math.floor(cz - reach));
 		int j1 = Math.min(W - 1, (int) Math.ceil(cz + reach));
 
 		for (int i = i0; i <= i1; i++) {
@@ -379,7 +381,8 @@ final class CoveMath {
 				double cw = smoothstep(-0.5, 0.35, inl);
 				int t0 = top[i][j];
 				boolean wat = water[i][j];
-				double fade = Math.min(1, edge[i][j] / 6.0);
+				// the lift dies out towards the window edge and the write limit, so neither leaves a step
+				double fade = Math.min(1, Math.min(edge[i][j], Math.min(i, j) - WRITE_MIN + 1) / 6.0);
 				double hcv = hc * (0.8 + 0.2 * noise(ns + 3, x * 0.07, 5, z * 0.07));
 				double lift = cw * fade * Math.max(0, BEACH_Y + 1 + hcv - t0);
 

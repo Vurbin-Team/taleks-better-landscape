@@ -1,0 +1,14 @@
+{
+  "type": "lithostitched:wrap_density_function",
+  "priority": 2000,
+  "target_function": "minecraft:overworld/offset",
+  "wrapper_function": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "taleks-better-landscape:shared",
+      "argument": {
+        "type": "lithostitched:wrapped_marker"
+      }
+    }
+  }
+}

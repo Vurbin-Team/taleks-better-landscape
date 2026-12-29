@@ -1,0 +1,12 @@
+{
+  "type": "taleks-better-landscape:shared",
+  "argument": {
+    "type": "minecraft:flat_cache",
+    "argument": {
+      "type": "lithostitched:fast_noise",
+      "config": "taleks-better-landscape:fantasy_kind",
+      "xz_scale": 1.0,
+      "y_scale": 0.0
+    }
+  }
+}
