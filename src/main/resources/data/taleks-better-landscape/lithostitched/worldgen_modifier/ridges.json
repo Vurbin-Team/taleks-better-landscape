@@ -4,50 +4,64 @@
   "wrapper_function": {
     "type": "minecraft:cache",
     "input": {
-      "type": "minecraft:slice",
-      "axis": "y",
-      "coordinate": 0,
-      "input": {
-        "type": "minecraft:add",
+      "type": "minecraft:add",
+      "left": {
+        "type": "minecraft:mul",
         "left": {
-          "type": "minecraft:mul",
-          "left": {
-            "type": "minecraft:cache",
+          "type": "minecraft:cache",
+          "input": {
+            "type": "minecraft:clamp",
             "input": {
-              "type": "minecraft:slice",
-              "axis": "y",
-              "coordinate": 0,
-              "input": {
-                "type": "minecraft:clamp",
+              "type": "minecraft:mul",
+              "left": 1.2,
+              "right": {
+                "type": "lithostitched:shift",
                 "input": {
+                  "type": "lithostitched:fast_noise",
+                  "config": "taleks-better-landscape:ridges",
+                  "y_scale": 0
+                },
+                "shift_x": {
                   "type": "minecraft:mul",
-                  "left": 1.2,
+                  "left": 160.0,
                   "right": {
                     "type": "lithostitched:fast_noise",
-                    "config": "taleks-better-landscape:ridges",
-                    "y_scale": 0
+                    "config": "taleks-better-landscape:river_meander_x",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
                   }
                 },
-                "min": -1,
-                "max": 1
+                "shift_y": 0,
+                "shift_z": {
+                  "type": "minecraft:mul",
+                  "left": 160.0,
+                  "right": {
+                    "type": "lithostitched:fast_noise",
+                    "config": "taleks-better-landscape:river_meander_z",
+                    "xz_scale": 1.0,
+                    "y_scale": 0.0
+                  }
+                }
               }
-            }
-          },
-          "right": {
-            "type": "minecraft:add",
-            "left": 1,
-            "right": {
-              "type": "minecraft:mul",
-              "left": -1,
-              "right": "taleks-better-landscape:beach_mask"
-            }
+            },
+            "min": -1,
+            "max": 1
           }
         },
         "right": {
-          "type": "minecraft:mul",
-          "left": 0.4,
-          "right": "taleks-better-landscape:beach_mask"
+          "type": "minecraft:add",
+          "left": 1,
+          "right": {
+            "type": "minecraft:mul",
+            "left": -1,
+            "right": "taleks-better-landscape:beach_mask"
+          }
         }
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": 0.4,
+        "right": "taleks-better-landscape:beach_mask"
       }
     }
   }

@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:range_choice",
+    "input": "taleks-better-landscape:open_land_mask",
+    "min_inclusive": 0.001,
+    "max_exclusive": 2.0,
+    "when_in_range": {
+      "type": "minecraft:mul",
+      "left": "taleks-better-landscape:open_land_mask",
+      "right": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": 0.11574074074074073,
+          "right": {
+            "type": "minecraft:mul",
+            "left": {
+              "type": "lithostitched:fast_noise",
+              "config": "taleks-better-landscape:meadow_waves",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "right": {
+              "type": "minecraft:add",
+              "left": 1,
+              "right": {
+                "type": "minecraft:mul",
+                "left": -0.6,
+                "right": "taleks-better-landscape:hill_zone"
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "taleks-better-landscape:hill_zone",
+          "min_inclusive": 0.001,
+          "max_exclusive": 2.0,
+          "when_in_range": {
+            "type": "minecraft:mul",
+            "left": 0.1953125,
+            "right": {
+              "type": "minecraft:mul",
+              "left": "taleks-better-landscape:hill_zone",
+              "right": "taleks-better-landscape:hill_shape"
+            }
+          },
+          "when_out_of_range": 0
+        }
+      }
+    },
+    "when_out_of_range": 0
+  }
+}

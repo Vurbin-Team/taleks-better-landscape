@@ -1,0 +1,9 @@
+{
+  "type": "lithostitched:simplex",
+  "frequency": 0.0009,
+  "salt": 811,
+  "fractal_type": "fbm",
+  "octaves": 1,
+  "lacunarity": 2.0,
+  "gain": 0.5
+}

@@ -1,0 +1,46 @@
+{
+  "type": "lithostitched:wrap_density_function",
+  "priority": 900,
+  "target_function": "minecraft:overworld/offset",
+  "wrapper_function": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "lithostitched:wrapped_marker"
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": -1,
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:blend_alpha"
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:mul",
+            "left": 0.6,
+            "right": "taleks-better-landscape:open_land_mask"
+          },
+          "right": {
+            "type": "minecraft:max",
+            "left": 0,
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "minecraft:cache",
+                "input": {
+                  "type": "lithostitched:wrapped_marker"
+                }
+              },
+              "right": 0.48421875000000003
+            }
+          }
+        }
+      }
+    }
+  }
+}

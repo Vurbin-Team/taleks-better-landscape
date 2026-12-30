@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:weighted_random_selector",
+  "features": [
+    {
+      "weight": 1,
+      "data": {
+        "feature": "taleks-better-landscape:stylized_rock_calcite_diorite",
+        "placement": []
+      }
+    },
+    {
+      "weight": 1,
+      "data": {
+        "feature": "taleks-better-landscape:stylized_rock_andesite_gravel_tuff",
+        "placement": []
+      }
+    }
+  ]
+}

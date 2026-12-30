@@ -1,0 +1,125 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:square",
+        "input": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:mul",
+            "left": 4.0,
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "lithostitched:fast_noise",
+                "config": "taleks-better-landscape:cliff_zone",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              },
+              "right": -0.6
+            }
+          },
+          "min": 0,
+          "max": 1
+        }
+      },
+      "right": {
+        "type": "minecraft:add",
+        "left": 3,
+        "right": {
+          "type": "minecraft:mul",
+          "left": -2,
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": 4.0,
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "lithostitched:fast_noise",
+                  "config": "taleks-better-landscape:cliff_zone",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "right": -0.6
+              }
+            },
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:mul",
+          "left": 8,
+          "right": {
+            "type": "minecraft:add",
+            "left": "minecraft:overworld/continents",
+            "right": -0.03
+          }
+        },
+        "min": 0,
+        "max": 1
+      },
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:add",
+          "left": 1,
+          "right": {
+            "type": "minecraft:mul",
+            "left": -1,
+            "right": {
+              "type": "minecraft:clamp",
+              "input": {
+                "type": "minecraft:mul",
+                "left": 3,
+                "right": "taleks-better-landscape:mountain_mask"
+              },
+              "min": 0,
+              "max": 1
+            }
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": {
+            "type": "minecraft:add",
+            "left": 1,
+            "right": {
+              "type": "minecraft:mul",
+              "left": -1,
+              "right": "taleks-better-landscape:windswept_mask"
+            }
+          },
+          "right": {
+            "type": "minecraft:clamp",
+            "input": {
+              "type": "minecraft:mul",
+              "left": 5,
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:abs",
+                  "input": "minecraft:overworld/ridges"
+                },
+                "right": -0.15
+              }
+            },
+            "min": 0,
+            "max": 1
+          }
+        }
+      }
+    }
+  }
+}

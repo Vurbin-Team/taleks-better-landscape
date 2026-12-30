@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:mul",
+    "left": 243.90243902439022,
+    "right": {
+      "type": "minecraft:abs",
+      "input": "minecraft:overworld/ridges"
+    }
+  }
+}

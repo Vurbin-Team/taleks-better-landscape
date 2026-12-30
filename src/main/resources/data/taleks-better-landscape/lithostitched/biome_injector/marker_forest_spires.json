@@ -1,0 +1,17 @@
+{
+  "type": "lithostitched:force_placement",
+  "dimension": "minecraft:overworld",
+  "priority": 102,
+  "biome": "taleks-better-landscape:forest_spires",
+  "parameters": {
+    "depth": {
+      "max_inclusive": -0.1
+    },
+    "minecraft:y": {
+      "min_inclusive": 256
+    },
+    "taleks-better-landscape:forest_spire_mask": {
+      "min_inclusive": 0.5
+    }
+  }
+}

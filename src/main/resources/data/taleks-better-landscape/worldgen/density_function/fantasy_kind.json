@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "lithostitched:fast_noise",
+    "config": "taleks-better-landscape:fantasy_kind",
+    "xz_scale": 1.0,
+    "y_scale": 0.0
+  }
+}

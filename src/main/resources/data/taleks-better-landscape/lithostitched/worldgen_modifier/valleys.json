@@ -1,0 +1,61 @@
+{
+  "type": "lithostitched:wrap_density_function",
+  "priority": 1080,
+  "target_function": "minecraft:overworld/offset",
+  "wrapper_function": {
+    "type": "minecraft:add",
+    "left": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "lithostitched:wrapped_marker"
+      }
+    },
+    "right": {
+      "type": "minecraft:mul",
+      "left": -1,
+      "right": {
+        "type": "minecraft:mul",
+        "left": {
+          "type": "minecraft:blend_alpha"
+        },
+        "right": {
+          "type": "minecraft:range_choice",
+          "input": "taleks-better-landscape:valley_mask",
+          "min_inclusive": 0.001,
+          "max_exclusive": 2.0,
+          "when_in_range": {
+            "type": "minecraft:mul",
+            "left": "taleks-better-landscape:valley_mask",
+            "right": {
+              "type": "minecraft:max",
+              "left": 0,
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "minecraft:cache",
+                  "input": {
+                    "type": "lithostitched:wrapped_marker"
+                  }
+                },
+                "right": {
+                  "type": "minecraft:mul",
+                  "left": -1,
+                  "right": {
+                    "type": "minecraft:add",
+                    "left": -0.48421875000000003,
+                    "right": {
+                      "type": "minecraft:mul",
+                      "left": -0.046875,
+                      "right": "taleks-better-landscape:valley_brook"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "when_out_of_range": 0
+        }
+      }
+    }
+  }
+}

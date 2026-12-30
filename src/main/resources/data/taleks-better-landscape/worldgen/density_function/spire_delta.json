@@ -1,54 +1,61 @@
 {
   "type": "minecraft:cache",
   "input": {
-    "type": "minecraft:slice",
-    "axis": "y",
-    "coordinate": 0,
+    "type": "lithostitched:shift",
     "input": {
-      "type": "lithostitched:shift",
-      "input": {
-        "type": "minecraft:mul",
-        "left": {
-          "type": "minecraft:clamp",
-          "input": {
-            "type": "minecraft:mul",
-            "left": 10,
-            "right": {
+      "type": "minecraft:mul",
+      "left": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:mul",
+          "left": 10,
+          "right": {
+            "type": "minecraft:add",
+            "left": {
               "type": "minecraft:add",
-              "left": {
-                "type": "minecraft:add",
-                "left": 0.42,
-                "right": {
-                  "type": "minecraft:mul",
-                  "left": 0.08,
-                  "right": {
-                    "type": "lithostitched:fast_noise",
-                    "config": "taleks-better-landscape:spire_value",
-                    "xz_scale": 1.0,
-                    "y_scale": 0.0
-                  }
-                }
-              },
+              "left": 0.42,
               "right": {
                 "type": "minecraft:mul",
-                "left": -1,
+                "left": 0.08,
                 "right": {
-                  "type": "minecraft:add",
-                  "left": {
-                    "type": "lithostitched:fast_noise",
-                    "config": "taleks-better-landscape:spire_distance",
-                    "xz_scale": 1.0,
-                    "y_scale": 0.0
-                  },
-                  "right": 1
+                  "type": "lithostitched:fast_noise",
+                  "config": "taleks-better-landscape:spire_value",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
                 }
               }
+            },
+            "right": {
+              "type": "minecraft:mul",
+              "left": -1,
+              "right": {
+                "type": "minecraft:add",
+                "left": {
+                  "type": "lithostitched:fast_noise",
+                  "config": "taleks-better-landscape:spire_distance",
+                  "xz_scale": 1.0,
+                  "y_scale": 0.0
+                },
+                "right": 1
+              }
             }
-          },
-          "min": 0,
-          "max": 1
+          }
         },
-        "right": {
+        "min": 0,
+        "max": 1
+      },
+      "right": {
+        "type": "minecraft:range_choice",
+        "input": {
+          "type": "lithostitched:fast_noise",
+          "config": "taleks-better-landscape:spire_value",
+          "xz_scale": 1.0,
+          "y_scale": 0.0
+        },
+        "min_inclusive": -1,
+        "max_exclusive": -0.38999995589256287,
+        "when_in_range": 0.35,
+        "when_out_of_range": {
           "type": "minecraft:range_choice",
           "input": {
             "type": "lithostitched:fast_noise",
@@ -56,44 +63,32 @@
             "xz_scale": 1.0,
             "y_scale": 0.0
           },
-          "min_inclusive": -1,
-          "max_exclusive": -0.39,
-          "when_in_range": 0.35,
-          "when_out_of_range": {
-            "type": "minecraft:range_choice",
-            "input": {
-              "type": "lithostitched:fast_noise",
-              "config": "taleks-better-landscape:spire_value",
-              "xz_scale": 1.0,
-              "y_scale": 0.0
-            },
-            "min_inclusive": 0.43,
-            "max_exclusive": 1,
-            "when_in_range": 0.8,
-            "when_out_of_range": 0.55
-          }
+          "min_inclusive": 0.43,
+          "max_exclusive": 1.0000001192092896,
+          "when_in_range": 0.8,
+          "when_out_of_range": 0.55
         }
-      },
-      "shift_x": {
-        "type": "minecraft:mul",
-        "left": 16,
-        "right": {
-          "type": "lithostitched:fast_noise",
-          "config": "taleks-better-landscape:spire_warp_x",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
-        }
-      },
-      "shift_y": 0,
-      "shift_z": {
-        "type": "minecraft:mul",
-        "left": 16,
-        "right": {
-          "type": "lithostitched:fast_noise",
-          "config": "taleks-better-landscape:spire_warp_z",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
-        }
+      }
+    },
+    "shift_x": {
+      "type": "minecraft:mul",
+      "left": 16,
+      "right": {
+        "type": "lithostitched:fast_noise",
+        "config": "taleks-better-landscape:spire_warp_x",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    },
+    "shift_y": 0,
+    "shift_z": {
+      "type": "minecraft:mul",
+      "left": 16,
+      "right": {
+        "type": "lithostitched:fast_noise",
+        "config": "taleks-better-landscape:spire_warp_z",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
       }
     }
   }

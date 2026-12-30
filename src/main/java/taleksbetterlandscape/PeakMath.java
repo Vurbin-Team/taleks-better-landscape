@@ -7,7 +7,7 @@ package taleksbetterlandscape;
  */
 public final class PeakMath {
     private static final int RINGS = 3;
-    private static final int DIRECTIONS = 16;
+    private static final int DIRECTIONS = 8;
 
     private PeakMath() {
     }
@@ -16,18 +16,29 @@ public final class PeakMath {
         /** Blocks below the local peak. */
         DROP,
         /** 0 at the foot .. 1 at the ice line (peak minus ice_offset). */
-        FRACTION;
+        FRACTION,
+        /** Steepness in blocks per block, measured over +-4 blocks. Always passes the relief gate. */
+        SLOPE,
+        /** Steepness of the real blocks in this chunk, see {@link #surfaceSlope}. No relief gate, no height estimates. */
+        SURFACE;
 
         public static Mode parse(String s) {
             return switch (s) {
                 case "drop" -> DROP;
                 case "fraction" -> FRACTION;
-                default -> throw new IllegalArgumentException("peak mode must be 'drop' or 'fraction', got '" + s + "'");
+                case "slope" -> SLOPE;
+                case "surface_slope" -> SURFACE;
+                default -> throw new IllegalArgumentException("peak mode must be 'drop', 'fraction', 'slope' or 'surface_slope', got '" + s + "'");
             };
         }
 
         public String id() {
-            return this == DROP ? "drop" : "fraction";
+            return switch (this) {
+                case DROP -> "drop";
+                case FRACTION -> "fraction";
+                case SLOPE -> "slope";
+                case SURFACE -> "surface_slope";
+            };
         }
     }
 
@@ -71,6 +82,32 @@ public final class PeakMath {
             return false;
         }
         double v = mode == Mode.DROP ? r.drop(own) : r.fraction(own, iceOffset);
+        return v >= min && v <= max;
+    }
+
+    /** Steepness from four heights taken 4 blocks west/east/north/south of the column: the steeper of the two axes. */
+    public static double slope(double west, double east, double north, double south) {
+        return Math.max(Math.abs(east - west), Math.abs(south - north)) / 8.0;
+    }
+
+    /**
+     * Steepness of the actual terrain at a column of one chunk (local 0..15). An axis counts only when the ground
+     * goes up on one side of the column and down on the other (neighbours 1 block away): then it is 1 or more
+     * blocks per block. A tread 2 or more wide, a ledge beside a drop and a lone bump are all 0. The neighbour
+     * chunk is not readable, so edge columns take the answer of the column next to them.
+     */
+    public static double surfaceSlope(java.util.function.IntBinaryOperator height, int x, int z) {
+        int cx = Math.max(1, Math.min(14, x));
+        int cz = Math.max(1, Math.min(14, z));
+        return Math.max(through(height.applyAsInt(cx - 1, z), height.applyAsInt(cx, z), height.applyAsInt(cx + 1, z)),
+            through(height.applyAsInt(x, cz - 1), height.applyAsInt(x, cz), height.applyAsInt(x, cz + 1)));
+    }
+
+    private static double through(int before, int own, int after) {
+        return (long) (before - own) * (after - own) < 0 ? Math.abs(after - before) / 2.0 : 0;
+    }
+
+    public static boolean inRange(double v, double min, double max) {
         return v >= min && v <= max;
     }
 

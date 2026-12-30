@@ -1,0 +1,216 @@
+{
+  "processors": [
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:white_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "id": "minecraft:andesite"
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:orange_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "type": "minecraft:weighted",
+          "entries": [
+            {
+              "weight": 7,
+              "data": {
+                "id": "minecraft:andesite"
+              }
+            },
+            {
+              "weight": 3,
+              "data": {
+                "id": "minecraft:gravel"
+              }
+            }
+          ]
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:magenta_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "type": "minecraft:weighted",
+          "entries": [
+            {
+              "weight": 4,
+              "data": {
+                "id": "minecraft:andesite"
+              }
+            },
+            {
+              "weight": 6,
+              "data": {
+                "id": "minecraft:gravel"
+              }
+            }
+          ]
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:light_blue_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "type": "minecraft:weighted",
+          "entries": [
+            {
+              "weight": 1,
+              "data": {
+                "id": "minecraft:andesite"
+              }
+            },
+            {
+              "weight": 9,
+              "data": {
+                "id": "minecraft:gravel"
+              }
+            }
+          ]
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:yellow_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "type": "minecraft:weighted",
+          "entries": [
+            {
+              "weight": 9,
+              "data": {
+                "id": "minecraft:gravel"
+              }
+            },
+            {
+              "weight": 1,
+              "data": {
+                "id": "minecraft:tuff"
+              }
+            }
+          ]
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:lime_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "type": "minecraft:weighted",
+          "entries": [
+            {
+              "weight": 6,
+              "data": {
+                "id": "minecraft:gravel"
+              }
+            },
+            {
+              "weight": 4,
+              "data": {
+                "id": "minecraft:tuff"
+              }
+            }
+          ]
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:pink_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "type": "minecraft:weighted",
+          "entries": [
+            {
+              "weight": 3,
+              "data": {
+                "id": "minecraft:gravel"
+              }
+            },
+            {
+              "weight": 7,
+              "data": {
+                "id": "minecraft:tuff"
+              }
+            }
+          ]
+        },
+        "preserve_state": false
+      }
+    },
+    {
+      "processor_type": "lithostitched:condition",
+      "random_mode": "per_block",
+      "if_true": {
+        "type": "lithostitched:matching_blocks",
+        "blocks": "minecraft:gray_concrete",
+        "match_type": "input"
+      },
+      "then": {
+        "processor_type": "lithostitched:set_block",
+        "state_provider": {
+          "id": "minecraft:tuff"
+        },
+        "preserve_state": false
+      }
+    }
+  ]
+}

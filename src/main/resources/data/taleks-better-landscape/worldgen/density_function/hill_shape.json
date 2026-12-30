@@ -1,0 +1,60 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:lerp",
+    "alpha": {
+      "type": "minecraft:clamp",
+      "input": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:mul",
+          "left": 5,
+          "right": {
+            "type": "minecraft:add",
+            "left": {
+              "type": "lithostitched:fast_noise",
+              "config": "taleks-better-landscape:hill_kind",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            },
+            "right": -0.1
+          }
+        },
+        "min": 0,
+        "max": 1
+      },
+      "min": 0.0,
+      "max": 1.0
+    },
+    "first": {
+      "type": "minecraft:lerp",
+      "alpha": {
+        "type": "minecraft:clamp",
+        "input": {
+          "type": "minecraft:clamp",
+          "input": {
+            "type": "minecraft:mul",
+            "left": 5,
+            "right": {
+              "type": "minecraft:add",
+              "left": {
+                "type": "lithostitched:fast_noise",
+                "config": "taleks-better-landscape:hill_kind",
+                "xz_scale": 1.0,
+                "y_scale": 0.0
+              },
+              "right": 0.3
+            }
+          },
+          "min": 0,
+          "max": 1
+        },
+        "min": 0.0,
+        "max": 1.0
+      },
+      "first": "taleks-better-landscape:hill_dome",
+      "second": "taleks-better-landscape:hill_ridge"
+    },
+    "second": "taleks-better-landscape:hill_terrace"
+  }
+}

@@ -13,7 +13,6 @@ repositories {
 
 loom {
 	splitEnvironmentSourceSets()
-	accessWidenerPath = file("src/main/resources/taleks-better-landscape.accesswidener")
 
 	mods {
 		"taleks-better-landscape" {
@@ -38,7 +37,7 @@ dependencies {
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
 
-	// Worldgen library (wrap_density_function, wrap_noise_router, fast_noise...). Not remapped: 26.1 is unobfuscated.
+	// Worldgen library (wrap_density_function, wrap_noise_router, fast_noise...). Not remapped: 26.x is unobfuscated.
 	implementation "maven.modrinth:lithostitched:${project.lithostitched_version}"
 }
 

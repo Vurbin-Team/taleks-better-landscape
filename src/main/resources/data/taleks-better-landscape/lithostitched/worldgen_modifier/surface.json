@@ -1,0 +1,6 @@
+{
+  "type": "lithostitched:set_material_rule",
+  "target_rules": "minecraft:overworld",
+  "material_rule": "taleks-better-landscape:surface",
+  "injection_type": "prepend"
+}

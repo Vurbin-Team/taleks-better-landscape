@@ -30,25 +30,41 @@
       {
         "weight": 3,
         "data": {
-          "id": "minecraft:andesite_slab"
+          "id": "minecraft:andesite_slab",
+          "properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
         }
       },
       {
         "weight": 2,
         "data": {
-          "id": "minecraft:stone_slab"
+          "id": "minecraft:stone_slab",
+          "properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
         }
       },
       {
         "weight": 1,
         "data": {
-          "id": "minecraft:cobblestone_slab"
+          "id": "minecraft:cobblestone_slab",
+          "properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
         }
       },
       {
         "weight": 1,
         "data": {
-          "id": "minecraft:mossy_cobblestone_slab"
+          "id": "minecraft:mossy_cobblestone_slab",
+          "properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
         }
       }
     ]
