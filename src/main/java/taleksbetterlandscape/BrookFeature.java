@@ -53,7 +53,7 @@ public class BrookFeature implements Feature {
 			level.setBlock(p.set(x, w - d - 1, z), Blocks.STONE.defaultBlockState(), 2);
 			for (int y = w; y > w - d; y--) {
 				level.setBlock(p.set(x, y, z), Blocks.WATER.defaultBlockState(), 2);
-				level.scheduleTick(p, Fluids.WATER, 0); // makes the steps and falls flow
+				level.scheduleTick(p.immutable(), Fluids.WATER, 0); // makes the steps and falls flow
 			}
 		}
 

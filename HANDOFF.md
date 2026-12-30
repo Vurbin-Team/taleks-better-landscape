@@ -15,6 +15,12 @@
 
 loader_version=0.20.1 везде.
 
+## 2026-12-30: лаги при прогрузке (в игре НЕ проверено, против Minecraft не компилировалось)
+- Удалены 7 старых копий surface rules из `lithostitched/worldgen_modifier/`. Они накладывались поверх `surface.json`; старый `hill_terraces` считал кольца высот на всех неровных травяных колонках и красил камнем пологие склоны.
+- НЕ запускать `gen_*.py`: они снова создадут эти копии (`OptimizationCheck` это ловит, запускать из корня проекта).
+- Исправлено: сдвиг высот на 2 блока в `HeightCache.smooth`, исключение на каждую колонку в `PeakCondition`, позиция тика в `BrookFeature`, зависимость `fabric-api`, лишняя копия offset в `fantasy_terrain`, удалён ненужный access widener.
+- Открыто: замер spark `--thread *` при полёте в новые и в уже созданные чанки.
+
 ## Что изменено для 26.3 (относительно 26.2)
 - Данные переведены скриптом `docs/tools/port_26_3.py` (уже запущен): `configured_feature` -> `feature` без `config`, новые ключи density functions и шумов, `flat_cache`/`shared` -> `minecraft:cache`, убранные в Lithostitched 2.0 `mix`/`select`/`floor`/`offset`/`weighted_selector` -> ваниль.
 - Surface rules: один модификатор `set_material_rule` (`surface.json`), сами правила в `worldgen/material_rule/`, порядок в `material_rule/surface.json`.

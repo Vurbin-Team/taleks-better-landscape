@@ -72,15 +72,15 @@ public final class HeightCache {
     }
 
     /**
-     * Surface height at one block, blended bilinearly between the 4x4 cells (a cell's value sits at its centre).
+     * Surface height at one block, blended bilinearly between the 4x4 cells (a cell's value is sampled at its corner).
      * Without it every height, slope and gradient band built on it is constant per 4x4 square, so painted edges
      * follow the cell grid. Falls back to the raw cell value when a neighbour cell has no height.
      */
     public static double smooth(IntBinaryOperator cell, int x, int z) {
-        int i = Math.floorDiv(x - 2, 4);
-        int j = Math.floorDiv(z - 2, 4);
-        double fx = (x - 2 - i * 4) / 4.0;
-        double fz = (z - 2 - j * 4) / 4.0;
+        int i = Math.floorDiv(x, 4);
+        int j = Math.floorDiv(z, 4);
+        double fx = (x - i * 4) / 4.0;
+        double fz = (z - j * 4) / 4.0;
         int h00 = cell.applyAsInt(i * 4, j * 4);
         int h10 = cell.applyAsInt(i * 4 + 4, j * 4);
         int h01 = cell.applyAsInt(i * 4, j * 4 + 4);
