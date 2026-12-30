@@ -4,7 +4,7 @@ import com.mojang.datafixers.util.Either;
 import dev.worldgen.lithostitched.api.worldgen.biomeinjector.BiomeInjector.ClimateParameter;
 import dev.worldgen.lithostitched.impl.worldgen.biomeinjector.internal.ParameterMap;
 import net.minecraft.util.InclusiveRange;
-import net.minecraft.world.level.levelgen.DensityFunction;
+import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;

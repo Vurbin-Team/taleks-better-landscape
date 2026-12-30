@@ -1,5 +1,6 @@
 package taleksbetterlandscape;
 
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
