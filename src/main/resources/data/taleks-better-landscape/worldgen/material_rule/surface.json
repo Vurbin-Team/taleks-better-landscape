@@ -1,16 +1,37 @@
 {
   "type": "minecraft:sequence",
   "sequence": [
-    "taleks-better-landscape:summit_snow",
-    "taleks-better-landscape:windswept_surface",
-    "taleks-better-landscape:rocky_peaks",
-    "taleks-better-landscape:mountain_blocks",
-    "taleks-better-landscape:cliff_rock",
-    "taleks-better-landscape:hill_terraces",
-    "taleks-better-landscape:hill_slope_rock",
-    "taleks-better-landscape:wet_forest_moss",
-    "taleks-better-landscape:wet_meadow",
-    "taleks-better-landscape:forest_floor",
+    {
+      "type": "minecraft:condition",
+      "if_true": {
+        "type": "minecraft:stone_depth",
+        "offset": 3,
+        "surface_type": "floor",
+        "add_surface_depth": false,
+        "secondary_depth_range": 0
+      },
+      "then_run": {
+        "type": "minecraft:condition",
+        "if_true": {
+          "type": "minecraft:above_preliminary_surface"
+        },
+        "then_run": {
+          "type": "minecraft:sequence",
+          "sequence": [
+            "taleks-better-landscape:summit_snow",
+            "taleks-better-landscape:windswept_surface",
+            "taleks-better-landscape:rocky_peaks",
+            "taleks-better-landscape:mountain_blocks",
+            "taleks-better-landscape:cliff_rock",
+            "taleks-better-landscape:hill_terraces",
+            "taleks-better-landscape:hill_slope_rock",
+            "taleks-better-landscape:wet_forest_moss",
+            "taleks-better-landscape:wet_meadow",
+            "taleks-better-landscape:forest_floor"
+          ]
+        }
+      }
+    },
     "taleks-better-landscape:shore_sand_gravel",
     "taleks-better-landscape:steep_rock_gradient"
   ]
