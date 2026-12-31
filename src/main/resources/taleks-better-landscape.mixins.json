@@ -3,6 +3,7 @@
 	"package": "taleksbetterlandscape.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"InjectorBiomeSourceMixin",
 		"ParameterMapMixin"
 	],
 	"injectors": {

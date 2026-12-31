@@ -25,6 +25,10 @@ loader_version=0.20.1 везде.
 - Удалены `DensityHashMixin` и `SharedSurfaceHeightMixin` (их цели переписаны в игре).
 - `shared` возвращён (без него при прогрузке чанков FPS падал до 20): свой hashCode, один sampler на компилятор, кэш по колонке; в JSON `minecraft:cache` -> `shared`. В игре НЕ проверен.
 
+## Подвисания (по spark, 31.12)
+- 46% времени Worker-потоков: биомы. Баг Lithostitched 2.0.8, исправлен `InjectorBiomeSourceMixin`. В игре НЕ проверен. Удалить миксин, когда выйдет версия с фиксом.
+- Следующее по весу, если не хватит: surface rules (около 20%).
+
 ## Проверить в игре (26.3)
 1. `gradlew build`, ошибки компиляции прислать целиком. Без Minecraft проверены только синтаксис и тесты математики.
 2. `runClient`, новый мир. В `latest.log` искать `Mixin`, `Failed to parse`, `Unbound`, `peak condition failed`.
