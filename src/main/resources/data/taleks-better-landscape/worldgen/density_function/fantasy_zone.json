@@ -1,9 +1,15 @@
 {
   "type": "minecraft:cache",
   "input": {
-    "type": "minecraft:noise",
-    "noise": "taleks-better-landscape:fantasy_zone",
-    "xz_scale": 1.0,
-    "y_scale": 0.0
+    "type": "taleks-better-landscape:shared",
+    "argument": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:noise",
+        "noise": "taleks-better-landscape:fantasy_zone",
+        "xz_scale": 1.0,
+        "y_scale": 0.0
+      }
+    }
   }
 }

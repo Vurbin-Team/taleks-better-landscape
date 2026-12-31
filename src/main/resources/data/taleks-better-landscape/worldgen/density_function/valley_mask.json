@@ -1,78 +1,84 @@
 {
   "type": "minecraft:cache",
   "input": {
-    "type": "minecraft:range_choice",
-    "input": "taleks-better-landscape:valley_env",
-    "min_inclusive": 0.001,
-    "max_exclusive": 2.0,
-    "when_in_range": {
-      "type": "minecraft:mul",
-      "left": "taleks-better-landscape:valley_env",
-      "right": {
-        "type": "minecraft:add",
-        "left": 1,
-        "right": {
+    "type": "taleks-better-landscape:shared",
+    "argument": {
+      "type": "minecraft:cache",
+      "input": {
+        "type": "minecraft:range_choice",
+        "input": "taleks-better-landscape:valley_env",
+        "min_inclusive": 0.001,
+        "max_exclusive": 2.0,
+        "when_in_range": {
           "type": "minecraft:mul",
-          "left": -1,
+          "left": "taleks-better-landscape:valley_env",
           "right": {
-            "type": "minecraft:mul",
-            "left": {
-              "type": "minecraft:square",
-              "input": {
-                "type": "minecraft:clamp",
-                "input": {
-                  "type": "minecraft:mul",
-                  "left": 0.016666666666666666,
-                  "right": {
-                    "type": "minecraft:add",
-                    "left": {
-                      "type": "minecraft:mul",
-                      "left": 243.90243902439022,
-                      "right": {
-                        "type": "minecraft:abs",
-                        "input": "minecraft:overworld/ridges"
-                      }
-                    },
-                    "right": -30
-                  }
-                },
-                "min": 0,
-                "max": 1
-              }
-            },
+            "type": "minecraft:add",
+            "left": 1,
             "right": {
-              "type": "minecraft:add",
-              "left": 3,
+              "type": "minecraft:mul",
+              "left": -1,
               "right": {
                 "type": "minecraft:mul",
-                "left": -2,
-                "right": {
-                  "type": "minecraft:clamp",
+                "left": {
+                  "type": "minecraft:square",
                   "input": {
+                    "type": "minecraft:clamp",
+                    "input": {
+                      "type": "minecraft:mul",
+                      "left": 0.016666666666666666,
+                      "right": {
+                        "type": "minecraft:add",
+                        "left": {
+                          "type": "minecraft:mul",
+                          "left": 243.90243902439022,
+                          "right": {
+                            "type": "minecraft:abs",
+                            "input": "minecraft:overworld/ridges"
+                          }
+                        },
+                        "right": -30
+                      }
+                    },
+                    "min": 0,
+                    "max": 1
+                  }
+                },
+                "right": {
+                  "type": "minecraft:add",
+                  "left": 3,
+                  "right": {
                     "type": "minecraft:mul",
-                    "left": 0.016666666666666666,
+                    "left": -2,
                     "right": {
-                      "type": "minecraft:add",
-                      "left": {
+                      "type": "minecraft:clamp",
+                      "input": {
                         "type": "minecraft:mul",
-                        "left": 243.90243902439022,
+                        "left": 0.016666666666666666,
                         "right": {
-                          "type": "minecraft:abs",
-                          "input": "minecraft:overworld/ridges"
+                          "type": "minecraft:add",
+                          "left": {
+                            "type": "minecraft:mul",
+                            "left": 243.90243902439022,
+                            "right": {
+                              "type": "minecraft:abs",
+                              "input": "minecraft:overworld/ridges"
+                            }
+                          },
+                          "right": -30
                         }
                       },
-                      "right": -30
+                      "min": 0,
+                      "max": 1
                     }
-                  },
-                  "min": 0,
-                  "max": 1
+                  }
                 }
               }
             }
           }
-        }
+        },
+        "when_out_of_range": 0
       }
-    },
-    "when_out_of_range": 0
+    }
   }
 }

@@ -5,7 +5,10 @@
   "wrapper_function": {
     "type": "minecraft:cache",
     "input": {
-      "type": "lithostitched:wrapped_marker"
+      "type": "taleks-better-landscape:shared",
+      "argument": {
+        "type": "lithostitched:wrapped_marker"
+      }
     }
   }
 }

@@ -96,10 +96,6 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
 
     private static volatile Terrain terrain;
 
-    static void unbind() {
-        terrain = null;
-    }
-
     static void bind(ServerLevel level) {
         terrain = null;
         if (level.getChunkSource().getGenerator() instanceof NoiseBasedChunkGenerator generator) {
@@ -142,11 +138,7 @@ public record PeakCondition(Mode mode, double min, double max, double iceOffset,
                     return PeakMath.inRange(slope, this.source.min, this.source.max);
                 }
                 if (this.cached == null) {
-                    // no exception here: one per column would be far slower than the rule itself
-                    if (WARNED.compareAndSet(false, true)) {
-                        TalekSBetterLandscape.LOGGER.warn("no overworld aquifer surface level, mountain blocks are skipped");
-                    }
-                    return false;
+                    throw new IllegalStateException("overworld terrain is not bound yet");
                 }
                 int x = this.context.blockX();
                 int z = this.context.blockZ();

@@ -19,7 +19,6 @@
     "fabricloader": ">=0.18.4",
     "minecraft": "~26.3",
     "java": ">=25",
-    "lithostitched": ">=2.0.8",
-    "fabric-api": "*"
+    "lithostitched": ">=2.0.8"
   }
 }

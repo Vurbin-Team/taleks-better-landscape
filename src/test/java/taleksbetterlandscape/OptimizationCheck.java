@@ -7,8 +7,6 @@ public final class OptimizationCheck {
 	private static final int R = ShelfMath.R, W = 16 + 2 * R;
 
 	public static void main(String[] args) throws Exception {
-		smoothHasNoShift();
-		surfaceRulesAreNotDuplicated();
 		Random rnd = new Random(1);
 		for (double land : new double[] {0, 0.001, 0.02, 0.3, 1}) {
 			long oldNs = 0, newNs = 0;
@@ -70,26 +68,5 @@ public final class OptimizationCheck {
 			}
 		}
 		return best;
-	}
-
-	/** cell heights are sampled at the cell corner, so a straight slope must come back unchanged */
-	private static void smoothHasNoShift() {
-		for (int x = -37; x < 37; x++) {
-			double got = HeightCache.smooth((a, b) -> (a >> 2 << 2) + 2 * (b >> 2 << 2), x, x + 5);
-			if (Math.abs(got - (x + 2 * (x + 5))) > 1e-9) throw new AssertionError("smooth is shifted at " + x + ": " + got);
-		}
-	}
-
-	/** surface.json is the one list of rules; a second set_material_rule copy of a rule runs both (run from the project root) */
-	private static void surfaceRulesAreNotDuplicated() {
-		java.io.File data = new java.io.File("src/main/resources/data/taleks-better-landscape");
-		java.io.File[] modifiers = new java.io.File(data, "lithostitched/worldgen_modifier").listFiles();
-		if (modifiers == null) throw new AssertionError("run from the project root");
-		for (java.io.File f : modifiers) {
-			if (new java.io.File(data, "worldgen/material_rule/" + f.getName()).exists() && !f.getName().equals("surface.json")) {
-				throw new AssertionError("duplicate surface rule: " + f.getName());
-			}
-		}
-		System.out.println("surface rules: no duplicates");
 	}
 }

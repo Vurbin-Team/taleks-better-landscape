@@ -2,7 +2,6 @@ package taleksbetterlandscape;
 
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLevelEvents;
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.world.level.Level;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
@@ -31,6 +30,8 @@ public class TalekSBetterLandscape implements ModInitializer {
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, id("brook"), BrookFeature.CODEC);
 		Registry.register(BuiltInRegistries.FEATURE_TYPE, id("arch"), ArchFeature.CODEC);
 
+		// height layers that are reused: compiled and computed once
+		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("shared"), SharedDensityFunction.CODEC);
 		// block coordinate as a density value (Lithostitched 2.0 dropped its "axis")
 		Registry.register(BuiltInRegistries.DENSITY_FUNCTION_TYPE, id("axis"), AxisFunction.CODEC);
 
@@ -43,7 +44,6 @@ public class TalekSBetterLandscape implements ModInitializer {
 		ServerLevelEvents.LOAD.register((server, level) -> {
 			if (level.dimension() == Level.OVERWORLD) PeakCondition.bind(level);
 		});
-		ServerLifecycleEvents.SERVER_STOPPED.register(server -> PeakCondition.unbind());
 
 		// no cave/canyon carvers on beaches
 		BiomeModifications.create(id("no_beach_carvers")).add(ModificationPhase.REMOVALS,

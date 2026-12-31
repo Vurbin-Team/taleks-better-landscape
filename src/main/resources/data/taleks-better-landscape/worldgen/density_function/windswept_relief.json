@@ -1,28 +1,34 @@
 {
   "type": "minecraft:cache",
   "input": {
-    "type": "minecraft:mul",
-    "left": "taleks-better-landscape:windswept_belt",
-    "right": {
-      "type": "minecraft:add",
-      "left": {
+    "type": "taleks-better-landscape:shared",
+    "argument": {
+      "type": "minecraft:cache",
+      "input": {
         "type": "minecraft:mul",
-        "left": 0.18,
+        "left": "taleks-better-landscape:windswept_belt",
         "right": {
-          "type": "lithostitched:fast_noise",
-          "config": "taleks-better-landscape:windswept_swell",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
-        }
-      },
-      "right": {
-        "type": "minecraft:mul",
-        "left": 0.035,
-        "right": {
-          "type": "lithostitched:fast_noise",
-          "config": "taleks-better-landscape:windswept_bumps",
-          "xz_scale": 1.0,
-          "y_scale": 0.0
+          "type": "minecraft:add",
+          "left": {
+            "type": "minecraft:mul",
+            "left": 0.18,
+            "right": {
+              "type": "lithostitched:fast_noise",
+              "config": "taleks-better-landscape:windswept_swell",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            }
+          },
+          "right": {
+            "type": "minecraft:mul",
+            "left": 0.035,
+            "right": {
+              "type": "lithostitched:fast_noise",
+              "config": "taleks-better-landscape:windswept_bumps",
+              "xz_scale": 1.0,
+              "y_scale": 0.0
+            }
+          }
         }
       }
     }

@@ -6,7 +6,8 @@ import json, math, pathlib, struct, sys
 DATA = pathlib.Path('src/main/resources/data/taleks-better-landscape')
 UNARY = {'abs', 'square', 'cube', 'half_negative', 'quarter_negative', 'squeeze', 'invert',
          'blend_density', 'interpolated', 'flat_cache', 'cache_2d', 'cache_once'}
-CACHES = {'minecraft:flat_cache', 'minecraft:cache_2d', 'minecraft:cache_once', 'taleks-better-landscape:shared'}
+CACHES = {'minecraft:flat_cache', 'minecraft:cache_2d', 'minecraft:cache_once'}
+SHARED = 'taleks-better-landscape:shared'
 
 
 def next_float_up(v):
@@ -39,6 +40,9 @@ def conv(o):
         o.update(cfg)
 
     ns, _, name = t.partition(':')
+    if t == SHARED:
+        # minecraft:cache covers volumes, our node covers single points and keeps the hash cheap
+        return {'type': 'minecraft:cache', 'input': o}
     if t in CACHES:
         inner = o['argument']
         if isinstance(inner, dict) and inner.get('type') == 'minecraft:cache':

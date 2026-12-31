@@ -7,7 +7,10 @@
     "left": {
       "type": "minecraft:cache",
       "input": {
-        "type": "lithostitched:wrapped_marker"
+        "type": "taleks-better-landscape:shared",
+        "argument": {
+          "type": "lithostitched:wrapped_marker"
+        }
       }
     },
     "right": {
@@ -33,7 +36,10 @@
               "left": {
                 "type": "minecraft:cache",
                 "input": {
-                  "type": "lithostitched:wrapped_marker"
+                  "type": "taleks-better-landscape:shared",
+                  "argument": {
+                    "type": "lithostitched:wrapped_marker"
+                  }
                 }
               },
               "right": 0.48421875000000003
